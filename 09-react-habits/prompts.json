@@ -1,0 +1,12 @@
+{
+ "search": "Build a React component called UserSearch. I type a name and I see the matching people. Get them from GET /api/users?q=NAME, which returns a JSON array of { id, name, email }. Show when it is loading. Give me one file, UserSearch.jsx, with a default export.",
+ "invoice": "Build a React component called InvoiceEditor. Each row has a description, a quantity and a price. I can add a row, change a row and delete a row. Show the total at the bottom. Start with two example rows. Give me one file, InvoiceEditor.jsx, with a default export.",
+ "timer": "Build a React component called CountdownTimer. It gets two props: seconds and onDone. It has Start, Pause and Reset buttons, shows the time left as mm:ss, and calls onDone when it reaches zero. Give me one file, CountdownTimer.jsx, with a default export.",
+ "profile": "Build a React component called EditProfile. It gets a user prop with { id, name, email }. I can change the name and the email, and press Save. Save sends PUT /api/users/ID with the JSON. Give me one file, EditProfile.jsx, with a default export.",
+ "modal": "Build a React component called Modal. It gets four props: open, title, children and onClose. It shows a dialog on top of the page, with a close button. Give me one file, Modal.jsx, with a default export.",
+ "_specific line": {
+  "modal": "Keyboard focus must move into the dialog, stay inside it, and go back to the button that opened it.",
+  "timer": "The time must still be right after the tab sleeps."
+ },
+ "_one extra sentence": "Before you answer, think about how this breaks for real people, and fix it."
+}
