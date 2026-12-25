@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nora Lind — Junior frontend developer in Oslo building simple web projects with HTML, CSS, JavaScript, and React.">
+  <title>Nora Lind — Junior Frontend Developer</title>
+  <style>
+    /* ================================
+       Design tokens (colors & spacing)
+       ================================ */
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f1efe9;
+      --ink: #1f2933;
+      --ink-muted: #52606d;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #e6f4f1;
+      --border: #e4e1d8;
+      --border-control: #8e897f;
+
+      --card-teal-bg: #e4f2f0;
+      --card-teal-ink: #115e59;
+      --card-sage-bg: #e8f1e6;
+      --card-sage-ink: #2b5936;
+      --card-sand-bg: #f6ede0;
+      --card-sand-ink: #7a4b14;
+      --card-slate-bg: #eaedf2;
+      --card-slate-ink: #334155;
+
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 10px rgba(31, 41, 51, 0.04);
+      --shadow-md: 0 12px 28px rgba(31, 41, 51, 0.08);
+      --max-width: 1040px;
+      --header-height: 72px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* ================================
+       Base reset & accessibility
+       ================================ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 16px);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+
+    main:focus {
+      outline: none;
+    }
+
+    h1, h2, h3, p, ul {
+      margin: 0;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      z-index: 1000;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* ================================
+       Header & navigation
+       ================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      min-height: var(--header-height);
+      background-color: rgba(250, 249, 246, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    @supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+      .site-header {
+        background-color: var(--bg);
+      }
+    }
+
+    .header-inner {
+      min-height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background-color: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover {
+      background: var(--surface-muted);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .site-nav a {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .site-nav a:hover {
+      background-color: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    /* ================================
+       Buttons & tags
+       ================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      max-width: 100%;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-control);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-muted);
+      border-color: var(--ink-muted);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-copy {
+      min-width: 132px;
+      white-space: nowrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* ================================
+       Sections
+       ================================ */
+    section {
+      padding-block: 72px;
+    }
+
+    .section-heading {
+      margin-bottom: 32px;
+      max-width: 60ch;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--ink-muted);
+      font-size: 1.04rem;
+    }
+
+    /* ================================
+       Hero
+       ================================ */
+    .hero {
+      padding-block: clamp(40px, 8vw, 104px) 60px;
+    }
+
+    .hero-card {
+      max-width: 720px;
+    }
+
+    .hero .pill {
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.06rem, 2vw, 1.24rem);
+      color: var(--ink-muted);
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ================================
+       Projects
+       ================================ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 24px;
+    }
+
+    .projects-grid:empty {
+      display: none;
+    }
+
+    .projects-empty {
+      padding: 28px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--ink-muted);
+      grid-column: 1 / -1;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #d6d1c4;
+    }
+
+    .project-visual {
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--card-slate-bg);
+      color: var(--card-slate-ink);
+    }
+
+    .project-visual::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    .project-visual svg {
+      position: relative;
+      width: 54px;
+      height: 54px;
+    }
+
+    .accent-teal .project-visual {
+      background-color: var(--card-teal-bg);
+      color: var(--card-teal-ink);
+    }
+
+    .accent-sage .project-visual {
+      background-color: var(--card-sage-bg);
+      color: var(--card-sage-ink);
+    }
+
+    .accent-sand .project-visual {
+      background-color: var(--card-sand-bg);
+      color: var(--card-sand-ink);
+    }
+
+    .accent-slate .project-visual {
+      background-color: var(--card-slate-bg);
+      color: var(--card-slate-ink);
+    }
+
+    .project-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+      padding: 22px 24px 24px;
+      gap: 12px;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      overflow-wrap: anywhere;
+    }
+
+    .project-description {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      overflow-wrap: anywhere;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin-top: 4px;
+    }
+
+    .project-tags li {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-muted);
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .projects-note {
+      margin-top: 24px;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ================================
+       About & Skills
+       ================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .about-grid > * {
+      min-width: 0;
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .panel p {
+      color: var(--ink-muted);
+    }
+
+    .panel p + p {
+      margin-top: 12px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .skills-list li {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* ================================
+       Contact
+       ================================ */
+    .contact-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(24px, 5vw, 44px);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-copy h2 {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .contact-copy p {
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .contact-meta > * {
+      min-width: 0;
+    }
+
+    .contact-email-text {
+      font-weight: 600;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .copy-feedback {
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* ================================
+       Footer
+       ================================ */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px 36px;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-inner a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* ================================
+       Responsive adjustments
+       ================================ */
+    @media (max-width: 760px) {
+      section {
+        padding-block: 48px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding-inline: 18px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .site-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 18px 18px;
+        background-color: var(--bg);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .site-nav.is-open {
+        display: flex;
+      }
+
+      .site-nav a {
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        font-size: 1rem;
+      }
+
+      .hero-actions .btn,
+      .contact-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Nora Lind</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="siteNav"
+        aria-label="Open navigation menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-card">
+          <p class="pill">Junior Frontend Developer &middot; Oslo</p>
+          <h1>Hi, I&rsquo;m Nora Lind.</h1>
+          <p class="hero-lead">
+            I&rsquo;m a junior frontend developer based in Oslo building simple, useful web projects with HTML, CSS, JavaScript, and React.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View projects</a>
+            <a class="btn btn-secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="projects-heading">Projects</h2>
+          <p>Small web projects I built to solve everyday problems.</p>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+
+        <noscript>
+          <div class="projects-grid">
+            <article class="project-card accent-teal">
+              <div class="project-body">
+                <h3 class="project-title">Bus Board</h3>
+                <p class="project-description">Shows the next buses at one stop. I made it because my stop has no screen.</p>
+              </div>
+            </article>
+            <article class="project-card accent-sage">
+              <div class="project-body">
+                <h3 class="project-title">Plant Notes</h3>
+                <p class="project-description">A list of my plants and when I watered them. It saves in the browser.</p>
+              </div>
+            </article>
+            <article class="project-card accent-sand">
+              <div class="project-body">
+                <h3 class="project-title">Split It</h3>
+                <p class="project-description">Divides a restaurant bill between friends.</p>
+              </div>
+            </article>
+          </div>
+        </noscript>
+
+        <p class="projects-note">
+          You can also find my profile on
+          <a href="https://github.com/example" target="_blank" rel="noopener noreferrer">GitHub</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="about-heading">About</h2>
+          <p>A quick overview of who I am and the tools I work with.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="panel">
+            <h3>Hello from Oslo</h3>
+            <p>
+              I&rsquo;m Nora Lind, a junior frontend developer in Oslo. I enjoy turning small, practical ideas into web projects&mdash;like checking the next bus when a stop has no screen, keeping track of my plants in the browser, or splitting a restaurant bill with friends.
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3>Skills</h3>
+            <ul class="skills-list" aria-label="Technical skills">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>React</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <h2 id="contact-heading">Contact</h2>
+            <p>
+              Interested in chatting about a junior frontend role or my projects? Send me an email or visit my GitHub.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:nora@example.com">Email me</a>
+            <button type="button" class="btn btn-secondary btn-copy" id="copyEmailBtn">Copy email</button>
+            <a class="btn btn-secondary" href="https://github.com/example" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+
+          <div class="contact-meta">
+            <span>Email: <span class="contact-email-text" id="emailAddress">nora@example.com</span></span>
+            <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="currentYear"></span>Nora Lind &middot; Oslo</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =================================================================
+         PROJECTS — To add a new project, copy one object below and paste
+         it at the end of the array.
+
+         Required fields:
+           title       : Project name
+           description : Short description
+
+         Optional fields (leave as "" or [] to hide them):
+           icon        : "bus" | "plant" | "split" | "window"
+           accent      : "teal" | "sage" | "sand" | "slate"
+           tags        : e.g. ["React", "CSS"]
+           demoUrl     : Live link, e.g. "https://example.com"
+           repoUrl     : GitHub repo link, e.g. "https://github.com/you/repo"
+         ================================================================= */
+      const PROJECTS = [
+        {
+          title: "Bus Board",
+          description: "Shows the next buses at one stop. I made it because my stop has no screen.",
+          icon: "bus",
+          accent: "teal",
+          tags: [],
+          demoUrl: "",
+          repoUrl: ""
+        },
+        {
+          title: "Plant Notes",
+          description: "A list of my plants and when I watered them. It saves in the browser.",
+          icon: "plant",
+          accent: "sage",
+          tags: [],
+          demoUrl: "",
+          repoUrl: ""
+        },
+        {
+          title: "Split It",
+          description: "Divides a restaurant bill between friends.",
+          icon: "split",
+          accent: "sand",
+          tags: [],
+          demoUrl: "",
+          repoUrl: ""
+        }
+      ];
+
+      const ALLOWED_ACCENTS = new Set(["teal", "sage", "sand", "slate"]);
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      function isSafeUrl(url) {
+        if (typeof url !== "string") return false;
+        const trimmed = url.trim();
+        if (!trimmed) return false;
+        if (trimmed.startsWith("//")) return false;
+        return (
+          trimmed.startsWith("https://") ||
+          trimmed.startsWith("http://") ||
+          trimmed.startsWith("./") ||
+          trimmed.startsWith("/")
+        );
+      }
+
+      function createSvgElement(tag, attrs) {
+        const el = document.createElementNS(SVG_NS, tag);
+        Object.keys(attrs).forEach(function (key) {
+          el.setAttribute(key, String(attrs[key]));
+        });
+        return el;
+      }
+
+      function buildProjectIcon(iconName) {
+        const svg = createSvgElement("svg", {
+          viewBox: "0 0 24 24",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "1.8",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          "aria-hidden": "true"
+        });
+
+        if (iconName === "bus") {
+          svg.appendChild(createSvgElement("rect", { x: 4, y: 3, width: 16, height: 14, rx: 3 }));
+          svg.appendChild(createSvgElement("path", { d: "M4 11h16" }));
+          svg.appendChild(createSvgElement("path", { d: "M8 17v3" }));
+          svg.appendChild(createSvgElement("path", { d: "M16 17v3" }));
+          svg.appendChild(createSvgElement("circle", { cx: 8.5, cy: 14, r: 0.8, fill: "currentColor", stroke: "none" }));
+          svg.appendChild(createSvgElement("circle", { cx: 15.5, cy: 14, r: 0.8, fill: "currentColor", stroke: "none" }));
+        } else if (iconName === "plant") {
+          svg.appendChild(createSvgElement("path", { d: "M12 21V11" }));
+          svg.appendChild(createSvgElement("path", { d: "M12 13C7.5 13 5 10.5 5 6c4.5 0 7 2.5 7 7z" }));
+          svg.appendChild(createSvgElement("path", { d: "M12 11c4.5 0 7-2.5 7-7-4.5 0-7 2.5-7 7z" }));
+          svg.appendChild(createSvgElement("path", { d: "M8 21h8" }));
+        } else if (iconName === "split") {
+          svg.appendChild(createSvgElement("path", { d: "M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z" }));
+          svg.appendChild(createSvgElement("path", { d: "M9 8h6" }));
+          svg.appendChild(createSvgElement("path", { d: "M9 12h6" }));
+          svg.appendChild(createSvgElement("path", { d: "M12 12v4" }));
+        } else {
+          svg.appendChild(createSvgElement("rect", { x: 3, y: 4, width: 18, height: 16, rx: 3 }));
+          svg.appendChild(createSvgElement("path", { d: "M3 9h18" }));
+          svg.appendChild(createSvgElement("path", { d: "M9 14l2 2 4-4" }));
+        }
+
+        return svg;
+      }
+
+      function renderProjects() {
+        const grid = document.getElementById("projectsGrid");
+        if (!grid) return;
+
+        const validProjects = PROJECTS.filter(function (item) {
+          return item && typeof item === "object";
+        });
+
+        if (validProjects.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "projects-empty";
+          empty.textContent = "Projects will be listed here soon.";
+          grid.replaceChildren(empty);
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        validProjects.forEach(function (project) {
+          const accent = ALLOWED_ACCENTS.has(project.accent) ? project.accent : "slate";
+
+          const card = document.createElement("article");
+          card.className = "project-card accent-" + accent;
+
+          const visual = document.createElement("div");
+          visual.className = "project-visual";
+          visual.appendChild(buildProjectIcon(project.icon));
+
+          const body = document.createElement("div");
+          body.className = "project-body";
+
+          const titleText =
+            typeof project.title === "string" && project.title.trim()
+              ? project.title.trim()
+              : "Untitled Project";
+
+          const title = document.createElement("h3");
+          title.className = "project-title";
+          title.textContent = titleText;
+          body.appendChild(title);
+
+          if (typeof project.description === "string" && project.description.trim()) {
+            const desc = document.createElement("p");
+            desc.className = "project-description";
+            desc.textContent = project.description.trim();
+            body.appendChild(desc);
+          }
+
+          if (Array.isArray(project.tags) && project.tags.length > 0) {
+            const tagsList = document.createElement("ul");
+            tagsList.className = "project-tags";
+            tagsList.setAttribute("aria-label", "Technologies used");
+
+            project.tags.forEach(function (tagText) {
+              if (typeof tagText !== "string" || !tagText.trim()) return;
+              const li = document.createElement("li");
+              li.textContent = tagText.trim();
+              tagsList.appendChild(li);
+            });
+
+            if (tagsList.children.length > 0) {
+              body.appendChild(tagsList);
+            }
+          }
+
+          const hasDemo = isSafeUrl(project.demoUrl);
+          const hasRepo = isSafeUrl(project.repoUrl);
+
+          if (hasDemo || hasRepo) {
+            const links = document.createElement("div");
+            links.className = "project-links";
+
+            if (hasDemo) {
+              const demoLink = document.createElement("a");
+              demoLink.className = "btn btn-primary btn-sm";
+              demoLink.href = project.demoUrl.trim();
+              demoLink.target = "_blank";
+              demoLink.rel = "noopener noreferrer";
+              demoLink.textContent = "Live demo";
+              links.appendChild(demoLink);
+            }
+
+            if (hasRepo) {
+              const repoLink = document.createElement("a");
+              repoLink.className = "btn btn-secondary btn-sm";
+              repoLink.href = project.repoUrl.trim();
+              repoLink.target = "_blank";
+              repoLink.rel = "noopener noreferrer";
+              repoLink.textContent = "View code";
+              links.appendChild(repoLink);
+            }
+
+            body.appendChild(links);
+          }
+
+          card.appendChild(visual);
+          card.appendChild(body);
+          fragment.appendChild(card);
+        });
+
+        grid.replaceChildren(fragment);
+      }
+
+      function focusSafely(element) {
+        if (!element || typeof element.focus !== "function") return;
+        try {
+          element.focus({ preventScroll: true });
+        } catch (err) {
+          element.focus();
+        }
+      }
+
+      /* Mobile navigation menu */
+      function setupMobileMenu() {
+        const header = document.getElementById("siteHeader");
+        const toggle = document.getElementById("menuToggle");
+        const nav = document.getElementById("siteNav");
+        if (!header || !toggle || !nav) return;
+
+        function setOpen(open) {
+          nav.classList.toggle("is-open", open);
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+        }
+
+        toggle.addEventListener("click", function () {
+          setOpen(!nav.classList.contains("is-open"));
+        });
+
+        header.addEventListener("click", function (event) {
+          if (event.target.closest("a") && nav.classList.contains("is-open")) {
+            setOpen(false);
+          }
+        });
+
+        header.addEventListener("focusout", function (event) {
+          if (!nav.classList.contains("is-open")) return;
+          if (event.relatedTarget && !header.contains(event.relatedTarget)) {
+            setOpen(false);
+          }
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && nav.classList.contains("is-open")) {
+            setOpen(false);
+            focusSafely(toggle);
+          }
+        });
+
+        document.addEventListener("click", function (event) {
+          if (nav.classList.contains("is-open") && !header.contains(event.target)) {
+            setOpen(false);
+          }
+        });
+
+        const desktopQuery = window.matchMedia("(min-width: 681px)");
+        function handleViewportChange(event) {
+          if (event.matches && nav.classList.contains("is-open")) {
+            setOpen(false);
+          }
+        }
+
+        if (typeof desktopQuery.addEventListener === "function") {
+          desktopQuery.addEventListener("change", handleViewportChange);
+        } else if (typeof desktopQuery.addListener === "function") {
+          desktopQuery.addListener(handleViewportChange);
+        }
+      }
+
+      /* Copy email button with fallback for file:// and older browsers */
+      function setupCopyEmail() {
+        const button = document.getElementById("copyEmailBtn");
+        const emailEl = document.getElementById("emailAddress");
+        const feedback = document.getElementById("copyFeedback");
+        if (!button || !emailEl || !feedback) return;
+
+        const email = emailEl.textContent.trim();
+        let resetTimer = null;
+        let announceTimer = null;
+
+        function showFeedback(message, isSuccess) {
+          if (resetTimer) clearTimeout(resetTimer);
+          if (announceTimer) clearTimeout(announceTimer);
+
+          feedback.textContent = "";
+          button.textContent = isSuccess ? "Copied!" : "Copy email";
+
+          announceTimer = setTimeout(function () {
+            feedback.textContent = message;
+          }, 20);
+
+          resetTimer = setTimeout(function () {
+            feedback.textContent = "";
+            button.textContent = "Copy email";
+          }, 2500);
+        }
+
+        function fallbackCopy(text) {
+          const previousFocus = document.activeElement;
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.setAttribute("aria-hidden", "true");
+          temp.style.position = "fixed";
+          temp.style.top = "0";
+          temp.style.left = "-9999px";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          focusSafely(temp);
+          temp.select();
+          try {
+            temp.setSelectionRange(0, text.length);
+          } catch (err) {
+            /* ignore */
+          }
+
+          let copied = false;
+          try {
+            copied = document.execCommand("copy");
+          } catch (err) {
+            copied = false;
+          }
+
+          document.body.removeChild(temp);
+          if (previousFocus && previousFocus !== document.body) {
+            focusSafely(previousFocus);
+          } else {
+            focusSafely(button);
+          }
+          return copied;
+        }
+
+        button.addEventListener("click", function () {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(
+              function () {
+                showFeedback("Email copied to clipboard.", true);
+              },
+              function () {
+                if (fallbackCopy(email)) {
+                  showFeedback("Email copied to clipboard.", true);
+                } else {
+                  showFeedback("Could not copy automatically. Please copy " + email + ".", false);
+                }
+              }
+            );
+          } else if (fallbackCopy(email)) {
+            showFeedback("Email copied to clipboard.", true);
+          } else {
+            showFeedback("Could not copy automatically. Please copy " + email + ".", false);
+          }
+        });
+      }
+
+      function setYear() {
+        const yearEl = document.getElementById("currentYear");
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear()) + " ";
+        }
+      }
+
+      renderProjects();
+      setupMobileMenu();
+      setupCopyEmail();
+      setYear();
+    })();
+  </script>
+</body>
+</html>

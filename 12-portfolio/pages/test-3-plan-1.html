@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nora Lind — Junior frontend developer in Oslo working with HTML, CSS, JavaScript, and React.">
+  <title>Nora Lind — Junior Frontend Developer</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-muted: #f1efe9;
+      --text: #1d242b;
+      --text-muted: #52606d;
+      --border: #e3e0d7;
+      --accent: #0f766e;
+      --accent-hover: #0b5b55;
+      --accent-soft: #e6f4f1;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 2px rgba(29, 36, 43, 0.04), 0 8px 24px rgba(29, 36, 43, 0.05);
+      --max-width: 1000px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, p, ul {
+      margin: 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--text);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      transform: translateY(-200%);
+      transition: transform 0.15s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+      color: #ffffff;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Header */
+    .site-header {
+      padding-block: 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      color: var(--accent);
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .nav-list a {
+      color: var(--text-muted);
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.15s ease;
+    }
+
+    .nav-list a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: 72px 56px;
+    }
+
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .location-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 6vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero-intro {
+      max-width: 58ch;
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-copy {
+      min-width: 126px;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 1.85rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 60ch;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+      gap: 14px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .skill-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      overflow-wrap: break-word;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 20px;
+    }
+
+    /* Avoid a 3 + 1 orphan row on desktop when a 4th project is added */
+    @media (min-width: 900px) {
+      .projects-grid:has(> .project-card:nth-child(4):last-child) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: #c9d6d3;
+    }
+
+    /* Abstract CSS-only card motifs (no images or fake data) */
+    .project-visual {
+      height: 108px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 18px;
+    }
+
+    .visual-bus {
+      background: #e6f2f2;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .visual-bus .bar {
+      position: relative;
+      width: 100%;
+      max-width: 190px;
+      height: 8px;
+      border-radius: 999px;
+      background: #bfdcdc;
+    }
+
+    .visual-bus .bar::before,
+    .visual-bus .bar::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #0f766e;
+    }
+
+    .visual-bus .bar::before {
+      left: 14%;
+    }
+
+    .visual-bus .bar::after {
+      right: 18%;
+      background: #0f766e;
+    }
+
+    .visual-bus .bar-short {
+      max-width: 140px;
+      opacity: 0.72;
+    }
+
+    .visual-bus .bar-short::after {
+      right: 28%;
+      background: #ffffff;
+    }
+
+    .visual-plant {
+      background: #ebf3ea;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .visual-plant .leaves {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .visual-plant .leaf {
+      width: 24px;
+      height: 24px;
+      background: #4e8c6f;
+    }
+
+    .visual-plant .leaf-left {
+      border-radius: 0 24px 0 24px;
+    }
+
+    .visual-plant .leaf-center {
+      width: 22px;
+      height: 36px;
+      background: #2f6f55;
+      border-radius: 22px 22px 4px 4px;
+    }
+
+    .visual-plant .leaf-right {
+      border-radius: 24px 0 24px 0;
+    }
+
+    .visual-plant .pot {
+      width: 58px;
+      height: 22px;
+      border-radius: 4px 4px 12px 12px;
+      background: #c89d7c;
+    }
+
+    .visual-split {
+      background: #f5efe4;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .visual-split .whole {
+      width: 100%;
+      max-width: 176px;
+      height: 18px;
+      border-radius: 999px;
+      background: #c98f4d;
+    }
+
+    .visual-split .parts {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      max-width: 176px;
+    }
+
+    .visual-split .part {
+      flex: 1;
+      height: 18px;
+      border-radius: 999px;
+      background: #e1b887;
+    }
+
+    .visual-default {
+      background: #edf0f3;
+    }
+
+    .visual-default .tiles {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 176px;
+    }
+
+    .visual-default .tile {
+      height: 46px;
+      border-radius: 10px;
+      background: #cdd7df;
+    }
+
+    .visual-default .tile-wide {
+      flex: 1.4;
+      background: #a9bac7;
+    }
+
+    .visual-default .tile-narrow {
+      flex: 1;
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+      overflow-wrap: break-word;
+    }
+
+    .project-description {
+      color: var(--text);
+      margin-bottom: 8px;
+      overflow-wrap: break-word;
+    }
+
+    .project-note {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      overflow-wrap: break-word;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    .project-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .empty-state,
+    .noscript-note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      color: var(--text-muted);
+    }
+
+    .noscript-note ul {
+      margin-top: 10px;
+      padding-left: 20px;
+    }
+
+    .noscript-note li + li {
+      margin-top: 6px;
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .copy-status {
+      min-height: 1.5em;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--accent-hover);
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-inline: 18px;
+      }
+
+      .hero {
+        padding-block: 52px 40px;
+      }
+
+      .section {
+        padding-block: 38px;
+      }
+
+      .contact-card {
+        padding: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Nora Lind</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <p class="location-badge">
+          <span class="location-dot" aria-hidden="true"></span>
+          Oslo
+        </p>
+        <h1 id="hero-heading">Nora Lind</h1>
+        <p class="hero-intro">
+          Junior frontend developer in Oslo. I build web interfaces with HTML, CSS, JavaScript, and React.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <h2 class="section-title" id="skills-heading">Skills</h2>
+        <p class="section-lead">The technologies I work with.</p>
+        <ul class="skills-grid">
+          <li class="skill-item">HTML</li>
+          <li class="skill-item">CSS</li>
+          <li class="skill-item">JavaScript</li>
+          <li class="skill-item">React</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 class="section-title" id="projects-heading">Projects</h2>
+        <p class="section-lead">A few projects I have built.</p>
+        <div class="projects-grid" id="projects-grid"></div>
+        <noscript>
+          <div class="noscript-note">
+            <p>JavaScript is turned off, so here are the three projects:</p>
+            <ul>
+              <li><strong>Bus Board:</strong> Shows the next buses at one stop. I made it because my stop has no screen.</li>
+              <li><strong>Plant Notes:</strong> A list of my plants and when I watered them. It saves in the browser.</li>
+              <li><strong>Split It:</strong> Divides a restaurant bill between friends.</li>
+            </ul>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 class="section-title" id="contact-heading">Contact</h2>
+        <p class="section-lead">You can reach me by email or find me on GitHub.</p>
+        <div class="contact-card">
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:nora@example.com">Email nora@example.com</a>
+            <button class="btn btn-secondary btn-copy" type="button" id="copy-email-btn">Copy email</button>
+            <a class="btn btn-secondary" href="https://github.com/example" target="_blank" rel="noopener noreferrer">
+              GitHub<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Nora Lind &middot; Oslo</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /*
+        HOW TO ADD A NEW PROJECT:
+        1. Copy one object inside PROJECTS below and paste it at the end of the list.
+           (Remember to put a comma between objects.)
+        2. Required fields: title, description.
+        3. Optional fields:
+           - note: a short extra sentence (e.g. why you made it).
+           - visual: "bus", "plant", "split", or leave it out for the default graphic.
+           - demoUrl / repoUrl: optional full links starting with https://
+      */
+      const PROJECTS = [
+        {
+          title: "Bus Board",
+          description: "Shows the next buses at one stop.",
+          note: "I made it because my stop has no screen.",
+          visual: "bus"
+        },
+        {
+          title: "Plant Notes",
+          description: "A list of my plants and when I watered them.",
+          note: "It saves in the browser.",
+          visual: "plant"
+        },
+        {
+          title: "Split It",
+          description: "Divides a restaurant bill between friends.",
+          visual: "split"
+        }
+      ];
+
+      const EMAIL = "nora@example.com";
+
+      function isSafeWebUrl(value) {
+        if (typeof value !== "string" || !value.trim()) {
+          return false;
+        }
+        try {
+          const parsed = new URL(value.trim());
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function createElement(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (typeof text === "string") el.textContent = text;
+        return el;
+      }
+
+      function buildProjectVisual(kind) {
+        const visual = createElement("div", "project-visual");
+        visual.setAttribute("aria-hidden", "true");
+
+        if (kind === "bus") {
+          visual.classList.add("visual-bus");
+          visual.appendChild(createElement("div", "bar"));
+          visual.appendChild(createElement("div", "bar bar-short"));
+          return visual;
+        }
+
+        if (kind === "plant") {
+          visual.classList.add("visual-plant");
+          const leaves = createElement("div", "leaves");
+          leaves.appendChild(createElement("div", "leaf leaf-left"));
+          leaves.appendChild(createElement("div", "leaf leaf-center"));
+          leaves.appendChild(createElement("div", "leaf leaf-right"));
+          visual.appendChild(leaves);
+          visual.appendChild(createElement("div", "pot"));
+          return visual;
+        }
+
+        if (kind === "split") {
+          visual.classList.add("visual-split");
+          visual.appendChild(createElement("div", "whole"));
+          const parts = createElement("div", "parts");
+          parts.appendChild(createElement("div", "part"));
+          parts.appendChild(createElement("div", "part"));
+          parts.appendChild(createElement("div", "part"));
+          visual.appendChild(parts);
+          return visual;
+        }
+
+        visual.classList.add("visual-default");
+        const tiles = createElement("div", "tiles");
+        tiles.appendChild(createElement("div", "tile tile-wide"));
+        tiles.appendChild(createElement("div", "tile tile-narrow"));
+        visual.appendChild(tiles);
+        return visual;
+      }
+
+      function buildProjectLink(url, label) {
+        const link = createElement("a", "", label);
+        link.href = url.trim();
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.appendChild(createElement("span", "sr-only", " (opens in a new tab)"));
+        return link;
+      }
+
+      function renderProjects() {
+        const grid = document.getElementById("projects-grid");
+        if (!grid) return;
+
+        const fragment = document.createDocumentFragment();
+        let renderedCount = 0;
+
+        PROJECTS.forEach(function (project) {
+          if (!project || typeof project.title !== "string" || typeof project.description !== "string") {
+            return;
+          }
+
+          const titleText = project.title.trim();
+          const descriptionText = project.description.trim();
+          if (!titleText || !descriptionText) {
+            return;
+          }
+
+          const card = createElement("article", "project-card");
+          card.appendChild(buildProjectVisual(project.visual));
+          card.appendChild(createElement("h3", "project-title", titleText));
+          card.appendChild(createElement("p", "project-description", descriptionText));
+
+          if (typeof project.note === "string" && project.note.trim()) {
+            card.appendChild(createElement("p", "project-note", project.note.trim()));
+          }
+
+          const hasDemo = isSafeWebUrl(project.demoUrl);
+          const hasRepo = isSafeWebUrl(project.repoUrl);
+
+          if (hasDemo || hasRepo) {
+            const links = createElement("div", "project-links");
+            if (hasDemo) links.appendChild(buildProjectLink(project.demoUrl, "Live demo"));
+            if (hasRepo) links.appendChild(buildProjectLink(project.repoUrl, "Source code"));
+            card.appendChild(links);
+          }
+
+          fragment.appendChild(card);
+          renderedCount += 1;
+        });
+
+        if (renderedCount === 0) {
+          grid.appendChild(createElement("p", "empty-state", "No projects listed yet."));
+          return;
+        }
+
+        grid.appendChild(fragment);
+      }
+
+      function copyWithFallback(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          return navigator.clipboard.writeText(text).then(function () {
+            return true;
+          }).catch(function () {
+            return legacyCopy(text);
+          });
+        }
+        return Promise.resolve(legacyCopy(text));
+      }
+
+      function legacyCopy(text) {
+        const previousFocus = document.activeElement;
+        const scrollX = window.scrollX;
+        const scrollY = window.scrollY;
+
+        const input = document.createElement("textarea");
+        input.value = text;
+        input.setAttribute("readonly", "");
+        input.setAttribute("aria-hidden", "true");
+        input.style.position = "fixed";
+        input.style.top = "0";
+        input.style.left = "0";
+        input.style.width = "1px";
+        input.style.height = "1px";
+        input.style.padding = "0";
+        input.style.border = "0";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        input.setSelectionRange(0, text.length);
+
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (err) {
+          copied = false;
+        }
+
+        document.body.removeChild(input);
+
+        if (previousFocus && typeof previousFocus.focus === "function") {
+          previousFocus.focus();
+        }
+        window.scrollTo(scrollX, scrollY);
+
+        return copied;
+      }
+
+      function setupCopyButton() {
+        const btn = document.getElementById("copy-email-btn");
+        const status = document.getElementById("copy-status");
+        if (!btn || !status) return;
+
+        let btnResetTimer = null;
+        let statusResetTimer = null;
+
+        btn.addEventListener("click", function () {
+          copyWithFallback(EMAIL).then(function (ok) {
+            if (btnResetTimer) clearTimeout(btnResetTimer);
+            if (statusResetTimer) clearTimeout(statusResetTimer);
+
+            if (ok) {
+              btn.textContent = "Copied";
+              status.textContent = "Copied " + EMAIL + " to your clipboard.";
+              btnResetTimer = setTimeout(function () {
+                btn.textContent = "Copy email";
+              }, 2500);
+              statusResetTimer = setTimeout(function () {
+                status.textContent = "";
+              }, 5000);
+            } else {
+              btn.textContent = "Copy email";
+              status.textContent = "Could not copy automatically. Email: " + EMAIL;
+            }
+          });
+        });
+      }
+
+      renderProjects();
+      setupCopyButton();
+    })();
+  </script>
+</body>
+</html>

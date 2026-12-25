@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nora Lind — Junior frontend developer in Oslo building practical web apps with HTML, CSS, JavaScript, and React." />
+  <title>Nora Lind — Junior Frontend Developer</title>
+  <style>
+    /* ==========================================================================
+       Theme & Design Tokens
+       Nordic editorial palette: calm off-white canvas, deep ink, fjord green.
+       ========================================================================== */
+    :root {
+      --bg: #f6f5f1;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #eeece5;
+      --text: #17191c;
+      --text-muted: #575c63;
+      --border: #dedbd2;
+      --border-strong: #c8c4b8;
+      --accent: #1e4d42;
+      --accent-hover: #163b32;
+      --accent-soft: #e6efec;
+      --accent-text: #ffffff;
+      --status-dot: #23865f;
+      --shadow-sm: 0 1px 2px rgba(23, 25, 28, 0.04);
+      --shadow-md: 0 10px 30px rgba(23, 25, 28, 0.07);
+      --shadow-lg: 0 24px 60px rgba(23, 25, 28, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --max-w: 1080px;
+      --nav-h: 68px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111315;
+      --bg-elevated: #181b1f;
+      --bg-subtle: #202429;
+      --text: #f0f1ee;
+      --text-muted: #9fa5ab;
+      --border: #2a2f35;
+      --border-strong: #3c434c;
+      --accent: #68b89f;
+      --accent-hover: #82cab3;
+      --accent-soft: #1a2d27;
+      --accent-text: #0f1614;
+      --status-dot: #4fd198;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.34);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
+    }
+
+    /* ==========================================================================
+       Base & Reset
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 20px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, p, ul {
+      margin: 0;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 1000;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       Header / Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      font-size: 0.98rem;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .icon-moon { display: block; }
+    .icon-sun { display: none; }
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="dark"] .icon-sun { display: block; }
+
+    /* ==========================================================================
+       Buttons
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.87rem;
+    }
+
+    /* ==========================================================================
+       Sections Shared
+       ========================================================================== */
+    section {
+      padding-block: 88px;
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 40px;
+      max-width: 620px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Progressive-enhancement reveal animation */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .js .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       Hero
+       ========================================================================== */
+    .hero {
+      padding-block: 76px 84px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-dot);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-dot) 22%, transparent);
+    }
+
+    .hero-title {
+      font-size: clamp(2.45rem, 5vw, 3.85rem);
+      line-height: 1.06;
+      letter-spacing: -0.038em;
+      font-weight: 750;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .accent {
+      color: var(--accent);
+    }
+
+    .hero-copy {
+      font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 52ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hero-meta a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    /* Hero right card */
+    .profile-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-monogram {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 750;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .card-identity {
+      flex: 1;
+    }
+
+    .card-identity strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card-identity span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .clock-chip {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .clock-chip strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .card-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      font-weight: 550;
+    }
+
+    .mini-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .summary-item strong {
+      display: block;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .summary-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       Projects
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Crisp miniature UI mockups drawn in pure HTML/CSS */
+    .project-preview {
+      height: 176px;
+      padding: 18px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .mini-window {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.76rem;
+    }
+
+    .mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 650;
+      margin-bottom: 9px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mini-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+      color: var(--text-muted);
+    }
+
+    .mini-row + .mini-row {
+      border-top: 1px dashed var(--border);
+    }
+
+    .mini-row strong {
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .bus-num {
+      display: inline-grid;
+      place-items: center;
+      min-width: 26px;
+      padding: 1px 6px;
+      margin-right: 6px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.68rem;
+    }
+
+    .check-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--status-dot);
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    .check-dot.warn {
+      background: #c98628;
+    }
+
+    .split-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 7px 10px;
+      border-radius: 7px;
+      margin-top: 6px;
+      font-weight: 650;
+    }
+
+    .split-total strong {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+    }
+
+    .project-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .project-index {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .project-title {
+      font-size: 1.24rem;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .project-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .text-link {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 4px;
+      transition: color 0.15s ease;
+    }
+
+    .text-link:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       Skills
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .skill-card h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .skill-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       About
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .about-text {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 60ch;
+    }
+
+    .about-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .facts-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .facts-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .facts-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 0;
+      font-size: 0.92rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .facts-list li:first-child { padding-top: 0; }
+    .facts-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .facts-list span {
+      color: var(--text-muted);
+    }
+
+    .facts-list strong {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       Contact
+       ========================================================================== */
+    .contact-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 36px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-panel h2 {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 8px 0 12px;
+    }
+
+    .contact-panel p {
+      color: var(--text-muted);
+      max-width: 48ch;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .contact-item-label {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .contact-item-label small {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .contact-item-label strong {
+      font-size: 0.94rem;
+      overflow-wrap: anywhere;
+    }
+
+    .copy-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .copy-row .contact-item {
+      flex: 1;
+    }
+
+    .copy-btn {
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       Interactive Demo Modal
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 18, 22, 0.56);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .modal-body {
+      padding: 20px 22px 24px;
+    }
+
+    /* Demo controls inside modal */
+    .demo-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .demo-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.82rem;
+      font-weight: 550;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .bus-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .bus-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg);
+    }
+
+    .bus-item + .bus-item {
+      border-top: 1px solid var(--border);
+    }
+
+    .bus-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .bus-dest {
+      font-size: 0.92rem;
+      font-weight: 550;
+    }
+
+    .bus-eta {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .demo-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.92rem;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    .plant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .plant-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+    }
+
+    .plant-meta strong {
+      display: block;
+      font-size: 0.93rem;
+    }
+
+    .plant-meta span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .plant-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .split-fields {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .stepper button {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      background: transparent;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .stepper button:hover {
+      background: var(--bg-subtle);
+    }
+
+    .stepper span {
+      min-width: 44px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .split-result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .split-result-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .split-result-main span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .split-result-main strong {
+      font-family: var(--font-mono);
+      font-size: 1.7rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .split-breakdown {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-panel {
+        padding: 32px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      section {
+        padding-block: 64px;
+      }
+
+      .hero {
+        padding-block: 48px 60px;
+      }
+
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 24px 18px;
+        gap: 4px;
+        box-shadow: var(--shadow-md);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 11px 12px;
+        font-size: 1rem;
+      }
+
+      .copy-row {
+        flex-direction: column;
+      }
+
+      .copy-btn {
+        padding: 10px 14px;
+      }
+
+      .contact-panel {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Nora Lind home">
+        <span class="brand-mark" aria-hidden="true">NL</span>
+        <span>Nora Lind</span>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to junior frontend roles &middot; Oslo</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I’m Nora Lind.<br />
+            I build <span class="accent">useful web apps</span> for everyday life.
+          </h1>
+
+          <p class="hero-copy">
+            I’m a junior frontend developer based in Oslo. I work with HTML, CSS, JavaScript, and React to turn small, real problems into clean and approachable interfaces.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              See my projects
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="mailto:nora@example.com" class="btn btn-secondary">Email me</a>
+          </div>
+
+          <div class="hero-meta">
+            <a href="https://github.com/example" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/>
+              </svg>
+              github.com/example
+            </a>
+            <a href="mailto:nora@example.com">nora@example.com</a>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="Developer snapshot">
+          <div class="card-top">
+            <div class="avatar-monogram" aria-hidden="true">NL</div>
+            <div class="card-identity">
+              <strong>Nora Lind</strong>
+              <span>Junior Frontend Developer</span>
+            </div>
+            <div class="clock-chip">
+              <strong id="oslo-time">--:--</strong>
+              <span>Oslo, NO</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="card-label">Core stack</p>
+            <div class="pill-row">
+              <span class="tech-pill">HTML</span>
+              <span class="tech-pill">CSS</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">React</span>
+            </div>
+          </div>
+
+          <div class="mini-summary">
+            <div class="summary-item">
+              <strong>3 projects</strong>
+              <span>Built to solve real needs</span>
+            </div>
+            <div class="summary-item">
+              <strong>Oslo</strong>
+              <span>Ready to join a team</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Selected Work</span>
+          <h2 class="section-title">Three projects from everyday life</h2>
+          <p class="section-lead">
+            Each project started with a simple annoyance I wanted to fix. Open any live preview below to try an interactive version right on this page.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Bus Board -->
+          <article class="project-card reveal">
+            <div class="project-preview" aria-hidden="true">
+              <div class="mini-window">
+                <div class="mini-head">
+                  <span>Bus Board</span>
+                  <span class="mini-badge">Live stop</span>
+                </div>
+                <div class="mini-row">
+                  <span><span class="bus-num">31</span>City Centre</span>
+                  <strong>2 min</strong>
+                </div>
+                <div class="mini-row">
+                  <span><span class="bus-num">20</span>Majorstuen</span>
+                  <strong>6 min</strong>
+                </div>
+                <div class="mini-row">
+                  <span><span class="bus-num">31</span>City Centre</span>
+                  <strong>11 min</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-index">01</span>
+              <h3 class="project-title">Bus Board</h3>
+              <p class="project-desc">
+                Shows the next buses at one stop. I made it because my stop has no screen, so I wanted a fast way to check when to leave the door.
+              </p>
+              <div class="project-tags">
+                <span class="tag">JavaScript</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-open-demo="bus">Try demo</button>
+                <a href="https://github.com/example" target="_blank" rel="noopener noreferrer" class="text-link">GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Plant Notes -->
+          <article class="project-card reveal">
+            <div class="project-preview" aria-hidden="true">
+              <div class="mini-window">
+                <div class="mini-head">
+                  <span>Plant Notes</span>
+                  <span class="mini-badge">Saved</span>
+                </div>
+                <div class="mini-row">
+                  <span><span class="check-dot"></span>Monstera</span>
+                  <strong>Today</strong>
+                </div>
+                <div class="mini-row">
+                  <span><span class="check-dot"></span>Pothos</span>
+                  <strong>2d ago</strong>
+                </div>
+                <div class="mini-row">
+                  <span><span class="check-dot warn"></span>Snake Plant</span>
+                  <strong>6d ago</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-index">02</span>
+              <h3 class="project-title">Plant Notes</h3>
+              <p class="project-desc">
+                A list of my plants and when I last watered them. Everything saves directly in the browser, so my notes stay put without an account.
+              </p>
+              <div class="project-tags">
+                <span class="tag">React</span>
+                <span class="tag">localStorage</span>
+                <span class="tag">CSS</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-open-demo="plants">Try demo</button>
+                <a href="https://github.com/example" target="_blank" rel="noopener noreferrer" class="text-link">GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Split It -->
+          <article class="project-card reveal">
+            <div class="project-preview" aria-hidden="true">
+              <div class="mini-window">
+                <div class="mini-head">
+                  <span>Split It</span>
+                  <span class="mini-badge">4 friends</span>
+                </div>
+                <div class="mini-row">
+                  <span>Bill total</span>
+                  <strong>1 200 kr</strong>
+                </div>
+                <div class="mini-row">
+                  <span>Tip (10%)</span>
+                  <strong>120 kr</strong>
+                </div>
+                <div class="split-total">
+                  <span>Per person</span>
+                  <strong>330 kr</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="project-index">03</span>
+              <h3 class="project-title">Split It</h3>
+              <p class="project-desc">
+                Divides a restaurant bill between friends. Clear inputs and instant math make it easy to settle up at the table without guesswork.
+              </p>
+              <div class="project-tags">
+                <span class="tag">JavaScript</span>
+                <span class="tag">React</span>
+                <span class="tag">HTML</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-open-demo="split">Try demo</button>
+                <a href="https://github.com/example" target="_blank" rel="noopener noreferrer" class="text-link">GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Skills</span>
+          <h2 class="section-title">What I work with</h2>
+          <p class="section-lead">
+            I focus on strong frontend fundamentals—writing readable code, building responsive layouts, and keeping interactions simple and predictable.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">&lt;/&gt;</div>
+            <h3>HTML</h3>
+            <p>Semantic structure, accessible forms, keyboard-friendly navigation, and clean document markup.</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">{ }</div>
+            <h3>CSS</h3>
+            <p>Responsive layouts with Flexbox and Grid, custom properties, clear typography, and mobile-first styling.</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">JS</div>
+            <h3>JavaScript</h3>
+            <p>Interactive UI logic, DOM updates, form validation, and saving data with browser storage.</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">&lt;R/&gt;</div>
+            <h3>React</h3>
+            <p>Reusable components, state and props, clean UI flow, and breaking features into small pieces.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section-divider">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">About</span>
+          <h2 class="section-title">A practical mindset for frontend work</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I’m <strong>Nora Lind</strong>, a junior frontend developer in Oslo. I enjoy the moment an idea becomes something real you can tap on your phone or open in a browser.
+            </p>
+            <p>
+              My favorite way to learn is by building small tools I actually use—like checking buses when my stop has no screen, keeping track of when I watered my plants, or splitting a dinner bill with friends.
+            </p>
+            <p>
+              I’m now looking for my next opportunity on a team where I can contribute clean HTML, CSS, JavaScript, and React code, learn from experienced developers, and help build thoughtful products for real users.
+            </p>
+          </div>
+
+          <div class="facts-card reveal">
+            <p class="card-label">Quick facts</p>
+            <ul class="facts-list">
+              <li><span>Name</span><strong>Nora Lind</strong></li>
+              <li><span>Role</span><strong>Junior Frontend Developer</strong></li>
+              <li><span>Location</span><strong>Oslo, Norway</strong></li>
+              <li><span>Stack</span><strong>HTML, CSS, JS, React</strong></li>
+              <li><span>GitHub</span><strong><a href="https://github.com/example" target="_blank" rel="noopener noreferrer">github.com/example</a></strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-divider">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <span class="eyebrow">Get in touch</span>
+            <h2>Looking for a junior frontend developer?</h2>
+            <p>
+              I’d be happy to chat about open roles, share more about how I built my projects, or send over anything else you need.
+            </p>
+          </div>
+
+          <div class="contact-links">
+            <div class="copy-row">
+              <a href="mailto:nora@example.com" class="contact-item">
+                <span class="contact-item-label">
+                  <small>Email</small>
+                  <strong>nora@example.com</strong>
+                </span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <button type="button" class="copy-btn" id="copy-email" data-email="nora@example.com">Copy</button>
+            </div>
+
+            <a href="https://github.com/example" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <span class="contact-item-label">
+                <small>GitHub</small>
+                <strong>https://github.com/example</strong>
+              </span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2025</span> Nora Lind &middot; Oslo</p>
+      <div class="footer-links">
+        <a href="mailto:nora@example.com">Email</a>
+        <a href="https://github.com/example" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Preview Modal -->
+  <div class="modal-backdrop" id="demo-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-subtitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">Project Demo</h3>
+          <p id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close demo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      document.documentElement.classList.add("js");
+
+      // Footer year
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Live Oslo time in hero card
+      const osloTimeEl = document.getElementById("oslo-time");
+      function updateOsloTime() {
+        if (!osloTimeEl) return;
+        try {
+          const formatter = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Europe/Oslo",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          });
+          osloTimeEl.textContent = formatter.format(new Date());
+        } catch (err) {
+          osloTimeEl.textContent = "Oslo";
+        }
+      }
+      updateOsloTime();
+      setInterval(updateOsloTime, 30000);
+
+      // Theme toggle with localStorage persistence
+      const THEME_KEY = "nora_lind_theme";
+      const themeToggle = document.getElementById("theme-toggle");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch { return null; }
+      })();
+
+      if (savedTheme) {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          const next = isDark ? "light" : "dark";
+          applyTheme(next);
+          try { localStorage.setItem(THEME_KEY, next); } catch {}
+        });
+      }
+
+      // Mobile navigation menu
+      const menuToggle = document.getElementById("menu-toggle");
+      const navLinks = document.getElementById("nav-links");
+
+      function closeMenu() {
+        if (!navLinks || !menuToggle) return;
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = navLinks.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeMenu();
+        });
+      }
+
+      // Copy email button
+      const copyBtn = document.getElementById("copy-email");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const email = copyBtn.getAttribute("data-email") || "nora@example.com";
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(email);
+            } else {
+              const temp = document.createElement("textarea");
+              temp.value = email;
+              temp.setAttribute("readonly", "");
+              temp.style.position = "absolute";
+              temp.style.left = "-9999px";
+              document.body.appendChild(temp);
+              temp.select();
+              document.execCommand("copy");
+              document.body.removeChild(temp);
+            }
+            copyBtn.textContent = "Copied!";
+            copyBtn.classList.add("copied");
+            setTimeout(() => {
+              copyBtn.textContent = "Copy";
+              copyBtn.classList.remove("copied");
+            }, 1800);
+          } catch {
+            copyBtn.textContent = "Copy failed";
+          }
+        });
+      }
+
+      // Subtle scroll reveal
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("in-view"));
+      }
+
+      // Active navigation link highlight while scrolling
+      const sections = document.querySelectorAll("main section[id]");
+      const navAnchors = document.querySelectorAll(".nav-links a");
+      if ("IntersectionObserver" in window) {
+        const navObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute("id");
+                navAnchors.forEach((a) => {
+                  a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+                });
+              }
+            });
+          },
+          { rootMargin: "-35% 0px -55% 0px" }
+        );
+        sections.forEach((sec) => {
+          if (sec.id !== "top") navObserver.observe(sec);
+        });
+      }
+
+      /* ======================================================================
+         Interactive Project Demos inside Modal
+         ====================================================================== */
+      const modalBackdrop = document.getElementById("demo-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalSubtitle = document.getElementById("modal-subtitle");
+      const modalBody = document.getElementById("modal-body");
+      const modalClose = document.getElementById("modal-close");
+      let lastTrigger = null;
+
+      function clearEl(el) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+        modalBackdrop.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      function openModal(demoKey, triggerBtn) {
+        lastTrigger = triggerBtn;
+        clearEl(modalBody);
+
+        if (demoKey === "bus") {
+          modalTitle.textContent = "Bus Board";
+          modalSubtitle.textContent = "Next departures at one stop";
+          renderBusDemo(modalBody);
+        } else if (demoKey === "plants") {
+          modalTitle.textContent = "Plant Notes";
+          modalSubtitle.textContent = "Saved in your browser with localStorage";
+          renderPlantDemo(modalBody);
+        } else if (demoKey === "split") {
+          modalTitle.textContent = "Split It";
+          modalSubtitle.textContent = "Divide a restaurant bill between friends";
+          renderSplitDemo(modalBody);
+        }
+
+        modalBackdrop.classList.add("open");
+        modalBackdrop.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        modalClose.focus();
+      }
+
+      document.querySelectorAll("[data-open-demo]").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.getAttribute("data-open-demo"), btn));
+      });
+
+      modalClose.addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", (event) => {
+        if (event.target === modalBackdrop) closeModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modalBackdrop.classList.contains("open")) {
+          closeModal();
+        }
+      });
+
+      // --- Demo 1: Bus Board (sample timetable) ---
+      function renderBusDemo(container) {
+        const note = document.createElement("p");
+        note.className = "demo-note";
+        note.textContent = "Interactive preview using a sample timetable to show how the stop board works.";
+        container.appendChild(note);
+
+        let departures = [
+          { line: "31", dest: "City Centre", mins: 2 },
+          { line: "20", dest: "Majorstuen", mins: 6 },
+          { line: "31", dest: "City Centre", mins: 11 },
+          { line: "37", dest: "Nydalen", mins: 14 },
+          { line: "20", dest: "Majorstuen", mins: 19 }
+        ];
+        let activeLine = "all";
+
+        const toolbar = document.createElement("div");
+        toolbar.className = "demo-toolbar";
+
+        const chips = document.createElement("div");
+        chips.className = "chip-group";
+        const filters = ["all", "31", "20", "37"];
+
+        const refreshBtn = document.createElement("button");
+        refreshBtn.type = "button";
+        refreshBtn.className = "btn btn-secondary btn-sm";
+        refreshBtn.textContent = "Simulate +1 min";
+
+        const list = document.createElement("div");
+        list.className = "bus-list";
+
+        function draw() {
+          clearEl(chips);
+          filters.forEach((line) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "filter-chip" + (activeLine === line ? " active" : "");
+            btn.textContent = line === "all" ? "All lines" : "Line " + line;
+            btn.addEventListener("click", () => {
+              activeLine = line;
+              draw();
+            });
+            chips.appendChild(btn);
+          });
+
+          clearEl(list);
+          const visible = activeLine === "all"
+            ? departures
+            : departures.filter((d) => d.line === activeLine);
+
+          visible
+            .slice()
+            .sort((a, b) => a.mins - b.mins)
+            .forEach((bus) => {
+              const row = document.createElement("div");
+              row.className = "bus-item";
+
+              const info = document.createElement("div");
+              info.className = "bus-info";
+
+              const badge = document.createElement("span");
+              badge.className = "bus-num";
+              badge.textContent = bus.line;
+
+              const dest = document.createElement("span");
+              dest.className = "bus-dest";
+              dest.textContent = bus.dest;
+
+              const eta = document.createElement("span");
+              eta.className = "bus-eta";
+              eta.textContent = bus.mins <= 0 ? "Now" : bus.mins + " min";
+
+              info.appendChild(badge);
+              info.appendChild(dest);
+              row.appendChild(info);
+              row.appendChild(eta);
+              list.appendChild(row);
+            });
+        }
+
+        refreshBtn.addEventListener("click", () => {
+          departures = departures.map((bus) => ({
+            line: bus.line,
+            dest: bus.dest,
+            mins: bus.mins <= 0 ? 18 : bus.mins - 1
+          }));
+          draw();
+        });
+
+        toolbar.appendChild(chips);
+        toolbar.appendChild(refreshBtn);
+        container.appendChild(toolbar);
+        container.appendChild(list);
+        draw();
+      }
+
+      // --- Demo 2: Plant Notes (persists in localStorage) ---
+      const PLANT_KEY = "nora_portfolio_plants_demo";
+
+      function loadPlants() {
+        const defaults = [
+          { id: "1", name: "Monstera", lastWatered: new Date().toISOString().slice(0, 10) },
+          { id: "2", name: "Pothos", lastWatered: daysAgoISO(2) },
+          { id: "3", name: "Snake Plant", lastWatered: daysAgoISO(6) }
+        ];
+        try {
+          const raw = localStorage.getItem(PLANT_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : defaults;
+        } catch {
+          return defaults;
+        }
+      }
+
+      function savePlants(items) {
+        try { localStorage.setItem(PLANT_KEY, JSON.stringify(items)); } catch {}
+      }
+
+      function daysAgoISO(days) {
+        const d = new Date();
+        d.setDate(d.getDate() - days);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function formatWateredDate(iso) {
+        const today = new Date().toISOString().slice(0, 10);
+        if (iso === today) return "Watered today";
+        const diffMs = new Date(today) - new Date(iso);
+        const days = Math.round(diffMs / 86400000);
+        if (days === 1) return "Watered yesterday";
+        if (days > 1) return "Watered " + days + " days ago";
+        return "Watered " + iso;
+      }
+
+      function renderPlantDemo(container) {
+        let plants = loadPlants();
+
+        const note = document.createElement("p");
+        note.className = "demo-note";
+        note.textContent = "Add a plant or mark it watered. Changes save in your browser and stay after refreshing.";
+        container.appendChild(note);
+
+        const form = document.createElement("form");
+        form.className = "demo-form";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "field-input";
+        input.placeholder = "Add a plant (e.g. Fern)";
+        input.maxLength = 40;
+        input.setAttribute("aria-label", "Plant name");
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "submit";
+        addBtn.className = "btn btn-primary btn-sm";
+        addBtn.textContent = "Add";
+
+        form.appendChild(input);
+        form.appendChild(addBtn);
+        container.appendChild(form);
+
+        const list = document.createElement("div");
+        list.className = "plant-list";
+        container.appendChild(list);
+
+        function draw() {
+          clearEl(list);
+          if (plants.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            empty.textContent = "No plants saved yet. Add your first one above.";
+            list.appendChild(empty);
+            return;
+          }
+
+          plants.forEach((plant) => {
+            const item = document.createElement("div");
+            item.className = "plant-item";
+
+            const meta = document.createElement("div");
+            meta.className = "plant-meta";
+
+            const nameEl = document.createElement("strong");
+            nameEl.textContent = plant.name;
+
+            const dateEl = document.createElement("span");
+            dateEl.textContent = formatWateredDate(plant.lastWatered);
+
+            meta.appendChild(nameEl);
+            meta.appendChild(dateEl);
+
+            const actions = document.createElement("div");
+            actions.className = "plant-actions";
+
+            const waterBtn = document.createElement("button");
+            waterBtn.type = "button";
+            waterBtn.className = "btn btn-secondary btn-sm";
+            waterBtn.textContent = "Water";
+            waterBtn.addEventListener("click", () => {
+              plant.lastWatered = new Date().toISOString().slice(0, 10);
+              savePlants(plants);
+              draw();
+            });
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "icon-btn";
+            delBtn.setAttribute("aria-label", "Remove " + plant.name);
+            delBtn.textContent = "×";
+            delBtn.style.width = "34px";
+            delBtn.style.height = "34px";
+            delBtn.addEventListener("click", () => {
+              plants = plants.filter((p) => p.id !== plant.id);
+              savePlants(plants);
+              draw();
+            });
+
+            actions.appendChild(waterBtn);
+            actions.appendChild(delBtn);
+
+            item.appendChild(meta);
+            item.appendChild(actions);
+            list.appendChild(item);
+          });
+        }
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const name = input.value.trim();
+          if (!name) {
+            input.focus();
+            return;
+          }
+          plants.unshift({
+            id: String(Date.now()),
+            name,
+            lastWatered: new Date().toISOString().slice(0, 10)
+          });
+          savePlants(plants);
+          input.value = "";
+          draw();
+        });
+
+        draw();
+      }
+
+      // --- Demo 3: Split It (interactive bill splitter) ---
+      function renderSplitDemo(container) {
+        let bill = 1200;
+        let tipPercent = 10;
+        let people = 4;
+        let roundUp = false;
+
+        const fields = document.createElement("div");
+        fields.className = "split-fields";
+
+        // Bill input
+        const billGroup = document.createElement("div");
+        billGroup.className = "field-group";
+        const billLabel = document.createElement("label");
+        billLabel.htmlFor = "split-bill-input";
+        billLabel.textContent = "Bill total (kr)";
+        const billInput = document.createElement("input");
+        billInput.id = "split-bill-input";
+        billInput.type = "number";
+        billInput.min = "0";
+        billInput.step = "1";
+        billInput.value = String(bill);
+        billInput.className = "field-input";
+        billGroup.appendChild(billLabel);
+        billGroup.appendChild(billInput);
+
+        // Tip chips
+        const tipGroup = document.createElement("div");
+        tipGroup.className = "field-group";
+        const tipLabel = document.createElement("label");
+        tipLabel.textContent = "Tip";
+        const tipChips = document.createElement("div");
+        tipChips.className = "chip-group";
+        tipGroup.appendChild(tipLabel);
+        tipGroup.appendChild(tipChips);
+
+        // People stepper
+        const peopleGroup = document.createElement("div");
+        peopleGroup.className = "field-group";
+        const peopleLabel = document.createElement("label");
+        peopleLabel.textContent = "Friends";
+        const stepper = document.createElement("div");
+        stepper.className = "stepper";
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.setAttribute("aria-label", "Decrease friends");
+        minusBtn.textContent = "−";
+        const peopleCount = document.createElement("span");
+        peopleCount.textContent = String(people);
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.setAttribute("aria-label", "Increase friends");
+        plusBtn.textContent = "+";
+        stepper.appendChild(minusBtn);
+        stepper.appendChild(peopleCount);
+        stepper.appendChild(plusBtn);
+        peopleGroup.appendChild(peopleLabel);
+        peopleGroup.appendChild(stepper);
+
+        // Round up checkbox
+        const roundLabel = document.createElement("label");
+        roundLabel.className = "checkbox-row";
+        const roundCheck = document.createElement("input");
+        roundCheck.type = "checkbox";
+        const roundText = document.createElement("span");
+        roundText.textContent = "Round up each share to nearest 10 kr";
+        roundLabel.appendChild(roundCheck);
+        roundLabel.appendChild(roundText);
+
+        fields.appendChild(billGroup);
+        fields.appendChild(tipGroup);
+        fields.appendChild(peopleGroup);
+        fields.appendChild(roundLabel);
+        container.appendChild(fields);
+
+        // Result box
+        const result = document.createElement("div");
+        result.className = "split-result";
+        const mainRow = document.createElement("div");
+        mainRow.className = "split-result-main";
+        const perLabel = document.createElement("span");
+        perLabel.textContent = "Per person";
+        const perValue = document.createElement("strong");
+        mainRow.appendChild(perLabel);
+        mainRow.appendChild(perValue);
+
+        const breakdown = document.createElement("div");
+        breakdown.className = "split-breakdown";
+        const tipSumEl = document.createElement("span");
+        const totalSumEl = document.createElement("span");
+        breakdown.appendChild(tipSumEl);
+        breakdown.appendChild(totalSumEl);
+
+        result.appendChild(mainRow);
+        result.appendChild(breakdown);
+        container.appendChild(result);
+
+        function formatKr(num) {
+          return Math.round(num).toLocaleString("en-US").replace(/,/g, " ") + " kr";
+        }
+
+        function update() {
+          clearEl(tipChips);
+          [0, 5, 10, 15].forEach((pct) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "filter-chip" + (tipPercent === pct ? " active" : "");
+            btn.textContent = pct + "%";
+            btn.addEventListener("click", () => {
+              tipPercent = pct;
+              update();
+            });
+            tipChips.appendChild(btn);
+          });
+
+          const safeBill = Math.max(0, Number(bill) || 0);
+          const tipAmount = safeBill * (tipPercent / 100);
+          const total = safeBill + tipAmount;
+          let share = total / people;
+          if (roundUp) share = Math.ceil(share / 10) * 10;
+
+          peopleCount.textContent = String(people);
+          perValue.textContent = formatKr(share);
+          tipSumEl.textContent = "Tip: " + formatKr(tipAmount);
+          totalSumEl.textContent = "Total: " + formatKr(total);
+        }
+
+        billInput.addEventListener("input", () => {
+          bill = billInput.value;
+          update();
+        });
+        minusBtn.addEventListener("click", () => {
+          if (people > 1) {
+            people -= 1;
+            update();
+          }
+        });
+        plusBtn.addEventListener("click", () => {
+          if (people < 30) {
+            people += 1;
+            update();
+          }
+        });
+        roundCheck.addEventListener("change", () => {
+          roundUp = roundCheck.checked;
+          update();
+        });
+
+        update();
+      }
+    })();
+  </script>
+</body>
+</html>

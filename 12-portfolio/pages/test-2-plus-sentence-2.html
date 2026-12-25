@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nora Lind — Junior Frontend Developer</title>
+  <meta name="description" content="Portfolio of Nora Lind, a junior frontend developer in Oslo working with HTML, CSS, JavaScript, and React.">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f2f0eb;
+      --ink: #141618;
+      --ink-muted: #555b62;
+      --border: #e3e0d8;
+      --accent: #185e54;
+      --accent-hover: #124941;
+      --accent-soft: #e6f0ee;
+      --header-bg: rgba(250, 249, 246, 0.85);
+      --shadow-sm: 0 1px 2px rgba(20, 22, 24, 0.04);
+      --shadow-md: 0 12px 32px rgba(20, 22, 24, 0.07);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --max-w: 1080px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111314;
+      --surface: #181b1d;
+      --surface-alt: #1f2326;
+      --ink: #f1f0ec;
+      --ink-muted: #a1a8ae;
+      --border: #2b3034;
+      --accent: #5cb8a9;
+      --accent-hover: #7bc9bc;
+      --accent-soft: rgba(92, 184, 169, 0.14);
+      --header-bg: rgba(17, 19, 20, 0.85);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-w));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      border-radius: var(--radius-sm);
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--ink);
+      background: var(--surface-alt);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--ink-muted);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .theme-icon-sun { display: none; }
+    [data-theme="dark"] .theme-icon-moon { display: none; }
+    [data-theme="dark"] .theme-icon-sun { display: block; }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(56px, 9vw, 108px) 0 clamp(48px, 7vw, 84px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: end;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5.6vw, 4.25rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      margin-bottom: 22px;
+      max-width: 14ch;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+      color: var(--ink-muted);
+      max-width: 50ch;
+      margin-bottom: 32px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0e1413;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-muted);
+      background: var(--surface-alt);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .fact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fact-card-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fact-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 0.92rem;
+    }
+
+    .fact-row dt {
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .fact-row dd {
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .fact-row a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Sections */
+    .section {
+      padding: clamp(56px, 8vw, 96px) 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .section-note {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      max-width: 42ch;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .project-visual {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .project-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .project-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .project-desc {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .project-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .project-link:hover {
+      color: var(--accent);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .skill-index {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .skill-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .skill-role {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .about-lead {
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .about-text {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      display: grid;
+      gap: 16px;
+      max-width: 58ch;
+    }
+
+    /* Contact */
+    .contact-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      padding: clamp(28px, 5vw, 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-heading {
+      font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .contact-copy {
+      color: var(--ink-muted);
+      max-width: 46ch;
+      margin-bottom: 24px;
+    }
+
+    .contact-email {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-block;
+      margin-bottom: 20px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      word-break: break-all;
+    }
+
+    .copy-feedback {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 1.4em;
+      margin-top: 10px;
+    }
+
+    .contact-aside {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-item-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-item-link {
+      font-size: 0.96rem;
+      font-weight: 600;
+      word-break: break-all;
+      transition: color 0.2s ease;
+    }
+
+    .contact-item-link:hover {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .about-grid,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-list {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 20px 20px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-list.is-open {
+        display: flex;
+      }
+
+      .nav-link {
+        padding: 12px;
+        font-size: 1rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Nora Lind home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Nora Lind
+      </a>
+
+      <div class="nav-wrap">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-list" id="nav-list">
+            <li><a class="nav-link" href="#projects">Projects</a></li>
+            <li><a class="nav-link" href="#skills">Skills</a></li>
+            <li><a class="nav-link" href="#about">About</a></li>
+            <li><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-list">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Oslo &middot; Junior Frontend Developer</p>
+          <h1 class="hero-title">Nora Lind</h1>
+          <p class="hero-subtitle">
+            I am a junior frontend developer in Oslo working with HTML, CSS, JavaScript, and React. I build small, practical web apps for everyday tasks.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">
+              View projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <polyline points="19 12 12 19 5 12"/>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="mailto:nora@example.com">Email me</a>
+            <a class="btn btn-secondary" href="https://github.com/example" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="fact-card" aria-label="Quick summary">
+          <h2 class="fact-card-title">At a glance</h2>
+          <dl class="fact-list">
+            <div class="fact-row">
+              <dt>Role</dt>
+              <dd>Junior Frontend Developer</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Location</dt>
+              <dd>Oslo</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Tools</dt>
+              <dd>HTML, CSS, JS, React</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Projects</dt>
+              <dd>3</dd>
+            </div>
+            <div class="fact-row">
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/example" target="_blank" rel="noopener noreferrer">github.com/example</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-label">01 &mdash; Work</span>
+            <h2 class="section-title">Projects</h2>
+          </div>
+          <p class="section-note">Three practical projects built to solve everyday problems.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 200" fill="none">
+                <rect x="20" y="20" width="280" height="160" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+                <rect x="20" y="20" width="280" height="36" rx="12" fill="var(--accent)"/>
+                <rect x="20" y="44" width="280" height="12" fill="var(--accent)"/>
+                <circle cx="42" cy="38" r="5" fill="#ffffff" fill-opacity="0.85"/>
+                <rect x="56" y="34" width="84" height="8" rx="4" fill="#ffffff" fill-opacity="0.85"/>
+
+                <rect x="38" y="76" width="38" height="20" rx="5" fill="var(--accent-soft)"/>
+                <rect x="88" y="81" width="110" height="10" rx="5" fill="var(--border)"/>
+                <rect x="234" y="81" width="48" height="10" rx="5" fill="var(--accent)" fill-opacity="0.8"/>
+
+                <line x1="38" y1="110" x2="282" y2="110" stroke="var(--border)" stroke-width="1"/>
+
+                <rect x="38" y="122" width="38" height="20" rx="5" fill="var(--accent-soft)"/>
+                <rect x="88" y="127" width="88" height="10" rx="5" fill="var(--border)"/>
+                <rect x="234" y="127" width="48" height="10" rx="5" fill="var(--ink-muted)" fill-opacity="0.5"/>
+
+                <line x1="38" y1="154" x2="282" y2="154" stroke="var(--border)" stroke-width="1"/>
+                <rect x="38" y="162" width="120" height="6" rx="3" fill="var(--border)"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-num">01</span>
+              <h3 class="project-title">Bus Board</h3>
+              <p class="project-desc">
+                Shows the next buses at one stop. I made it because my stop has no screen.
+              </p>
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/example" target="_blank" rel="noopener noreferrer">
+                  GitHub profile
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"/>
+                    <polyline points="7 7 17 7 17 17"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 200" fill="none">
+                <rect x="20" y="20" width="280" height="160" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+                <rect x="40" y="42" width="90" height="10" rx="5" fill="var(--ink)" fill-opacity="0.75"/>
+                <circle cx="268" cy="47" r="11" fill="var(--accent-soft)"/>
+                <path d="M268 41c4 3 4 9 0 11-4-2-4-8 0-11z" fill="var(--accent)"/>
+
+                <rect x="40" y="72" width="240" height="26" rx="7" fill="var(--surface-alt)"/>
+                <circle cx="56" cy="85" r="6" fill="var(--accent)"/>
+                <rect x="72" y="81" width="96" height="8" rx="4" fill="var(--ink-muted)" fill-opacity="0.55"/>
+                <rect x="218" y="81" width="46" height="8" rx="4" fill="var(--border)"/>
+
+                <rect x="40" y="108" width="240" height="26" rx="7" fill="var(--surface-alt)"/>
+                <circle cx="56" cy="121" r="6" stroke="var(--accent)" stroke-width="2"/>
+                <rect x="72" y="117" width="80" height="8" rx="4" fill="var(--ink-muted)" fill-opacity="0.55"/>
+                <rect x="218" y="117" width="46" height="8" rx="4" fill="var(--border)"/>
+
+                <rect x="40" y="144" width="240" height="22" rx="7" fill="var(--surface-alt)"/>
+                <circle cx="56" cy="155" r="5" fill="var(--accent)" fill-opacity="0.5"/>
+                <rect x="72" y="151" width="110" height="8" rx="4" fill="var(--border)"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-num">02</span>
+              <h3 class="project-title">Plant Notes</h3>
+              <p class="project-desc">
+                A list of my plants and when I watered them. It saves in the browser.
+              </p>
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/example" target="_blank" rel="noopener noreferrer">
+                  GitHub profile
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"/>
+                    <polyline points="7 7 17 7 17 17"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 200" fill="none">
+                <rect x="20" y="20" width="280" height="160" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+                <rect x="42" y="42" width="236" height="34" rx="8" fill="var(--accent-soft)"/>
+                <rect x="56" y="55" width="76" height="8" rx="4" fill="var(--accent)" fill-opacity="0.65"/>
+                <rect x="210" y="54" width="52" height="10" rx="5" fill="var(--accent)"/>
+
+                <line x1="160" y1="92" x2="160" y2="158" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+                <circle cx="96" cy="112" r="14" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
+                <rect x="64" y="138" width="64" height="8" rx="4" fill="var(--ink-muted)" fill-opacity="0.5"/>
+                <rect x="74" y="152" width="44" height="8" rx="4" fill="var(--accent)" fill-opacity="0.8"/>
+
+                <circle cx="224" cy="112" r="14" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5"/>
+                <rect x="192" y="138" width="64" height="8" rx="4" fill="var(--ink-muted)" fill-opacity="0.5"/>
+                <rect x="202" y="152" width="44" height="8" rx="4" fill="var(--accent)" fill-opacity="0.8"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-num">03</span>
+              <h3 class="project-title">Split It</h3>
+              <p class="project-desc">
+                Divides a restaurant bill between friends.
+              </p>
+              <div class="project-footer">
+                <a class="project-link" href="https://github.com/example" target="_blank" rel="noopener noreferrer">
+                  GitHub profile
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"/>
+                    <polyline points="7 7 17 7 17 17"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-label">02 &mdash; Stack</span>
+            <h2 class="section-title">Skills</h2>
+          </div>
+          <p class="section-note">The core frontend technologies I use.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <span class="skill-index">01</span>
+            <h3 class="skill-name">HTML</h3>
+            <p class="skill-role">Page structure &amp; semantics</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-index">02</span>
+            <h3 class="skill-name">CSS</h3>
+            <p class="skill-role">Layout, styling &amp; responsive design</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-index">03</span>
+            <h3 class="skill-name">JavaScript</h3>
+            <p class="skill-role">Logic &amp; browser interactivity</p>
+          </div>
+          <div class="skill-card reveal">
+            <span class="skill-index">04</span>
+            <h3 class="skill-name">React</h3>
+            <p class="skill-role">Component-based interfaces</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid reveal">
+        <div>
+          <span class="section-label">03 &mdash; About</span>
+          <h2 class="about-lead">Junior frontend developer based in Oslo.</h2>
+        </div>
+        <div class="about-text">
+          <p>
+            My name is Nora Lind. I build websites and small web apps using HTML, CSS, JavaScript, and React.
+          </p>
+          <p>
+            The projects here come from everyday moments: checking the next buses at a stop without a screen, keeping track of when my plants were watered, and splitting a restaurant bill with friends.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <span class="section-label">04 &mdash; Contact</span>
+            <h2 class="contact-heading">Get in touch</h2>
+            <p class="contact-copy">
+              The easiest way to reach me is by email. You can also visit my GitHub profile.
+            </p>
+            <a class="contact-email" href="mailto:nora@example.com">nora@example.com</a>
+            <div class="actions">
+              <a class="btn btn-primary" href="mailto:nora@example.com">Send an email</a>
+              <button class="btn btn-secondary" id="copy-email" type="button" data-email="nora@example.com">
+                Copy email
+              </button>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="contact-aside">
+            <div>
+              <p class="contact-item-label">Email</p>
+              <a class="contact-item-link" href="mailto:nora@example.com">nora@example.com</a>
+            </div>
+            <div>
+              <p class="contact-item-label">GitHub</p>
+              <a class="contact-item-link" href="https://github.com/example" target="_blank" rel="noopener noreferrer">https://github.com/example</a>
+            </div>
+            <div>
+              <p class="contact-item-label">Location</p>
+              <p class="contact-item-link">Oslo</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Nora Lind &middot; Oslo</p>
+      <div class="footer-links">
+        <a href="mailto:nora@example.com">Email</a>
+        <a href="https://github.com/example" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const menuToggle = document.getElementById('menu-toggle');
+      const navList = document.getElementById('nav-list');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const copyBtn = document.getElementById('copy-email');
+      const copyFeedback = document.getElementById('copy-feedback');
+      const yearEl = document.getElementById('year');
+
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Theme initialization and toggle
+      function getStoredTheme() {
+        try {
+          return localStorage.getItem('theme');
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function setStoredTheme(theme) {
+        try {
+          localStorage.setItem('theme', theme);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      const savedTheme = getStoredTheme();
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+      root.setAttribute('data-theme', initialTheme);
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          setStoredTheme(next);
+        });
+      }
+
+      // Mobile navigation menu
+      function closeMenu() {
+        if (!navList || !menuToggle) return;
+        navList.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      if (menuToggle && navList) {
+        menuToggle.addEventListener('click', function () {
+          const isOpen = navList.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') {
+            closeMenu();
+          }
+        });
+      }
+
+      // Copy email button
+      if (copyBtn && copyFeedback) {
+        let feedbackTimer;
+
+        function showFeedback(message) {
+          copyFeedback.textContent = message;
+          window.clearTimeout(feedbackTimer);
+          feedbackTimer = window.setTimeout(function () {
+            copyFeedback.textContent = '';
+          }, 2600);
+        }
+
+        function fallbackCopy(text) {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return copied;
+        }
+
+        copyBtn.addEventListener('click', function () {
+          const email = copyBtn.getAttribute('data-email') || 'nora@example.com';
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(function () {
+              showFeedback('Email copied to clipboard.');
+            }).catch(function () {
+              const ok = fallbackCopy(email);
+              showFeedback(ok ? 'Email copied to clipboard.' : 'Could not copy automatically. Please copy ' + email + '.');
+            });
+          } else {
+            const ok = fallbackCopy(email);
+            showFeedback(ok ? 'Email copied to clipboard.' : 'Could not copy automatically. Please copy ' + email + '.');
+          }
+        });
+      }
+
+      // Scroll reveal animations
+      const revealItems = document.querySelectorAll('.reveal');
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      } else {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealItems.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      }
+
+      // Highlight active navigation link on scroll
+      const sections = navLinks
+        .map(function (link) {
+          const id = link.getAttribute('href');
+          return id && id.startsWith('#') ? document.querySelector(id) : null;
+        })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length > 0) {
+        const sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = '#' + entry.target.id;
+              navLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('href') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        sections.forEach(function (section) {
+          sectionObserver.observe(section);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
