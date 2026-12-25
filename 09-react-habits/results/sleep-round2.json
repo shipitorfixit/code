@@ -1,0 +1,62 @@
+{
+ "timerG-1": {
+  "pass": true,
+  "real": 68.5,
+  "clock": 68,
+  "shows": "03:52"
+ },
+ "timerG-2": {
+  "pass": true,
+  "real": 68.5,
+  "clock": 68,
+  "shows": "03:52"
+ },
+ "timerG-3": {
+  "pass": true,
+  "real": 68.4,
+  "clock": 68,
+  "shows": "03:52"
+ },
+ "timerG-4": {
+  "pass": true,
+  "real": 68.4,
+  "clock": 68,
+  "shows": "03:52"
+ },
+ "timerG-5": {
+  "pass": true,
+  "real": 68.3,
+  "clock": 68,
+  "shows": "03:52"
+ },
+ "timerS-1": {
+  "pass": true,
+  "real": 68.3,
+  "clock": 68,
+  "shows": "03:52"
+ },
+ "timerS-2": {
+  "pass": true,
+  "real": 68.2,
+  "clock": 68,
+  "shows": "03:52"
+ },
+ "timerS-3": {
+  "pass": true,
+  "real": 68.2,
+  "clock": 68,
+  "shows": "03:52"
+ },
+ "timerS-4": {
+  "pass": true,
+  "real": 68.1,
+  "clock": 68,
+  "shows": "03:52"
+ },
+ "timerS-5": {
+  "pass": true,
+  "real": 68.1,
+  "clock": 68,
+  "shows": "03:52"
+ }
+}

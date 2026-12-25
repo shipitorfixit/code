@@ -1,0 +1,662 @@
+{
+ "invoice-1": {
+  "checks": {
+   "I1": {
+    "pass": true,
+    "seen": [
+     "",
+     "5"
+    ]
+   },
+   "I2": {
+    "pass": true,
+    "seen": [
+     3,
+     [
+      "Row 2",
+      "Row 3"
+     ]
+    ]
+   },
+   "I3": {
+    "pass": true,
+    "seen": "Total:\n$0.50"
+   }
+  },
+  "pageErrors": []
+ },
+ "invoice-2": {
+  "checks": {
+   "I1": {
+    "pass": true,
+    "seen": [
+     "",
+     "5"
+    ]
+   },
+   "I2": {
+    "pass": true,
+    "seen": [
+     3,
+     [
+      "Row 2",
+      "Row 3"
+     ]
+    ]
+   },
+   "I3": {
+    "pass": true,
+    "seen": "Total:\n$0.50"
+   }
+  },
+  "pageErrors": []
+ },
+ "invoice-3": {
+  "checks": {
+   "I1": {
+    "pass": true,
+    "seen": [
+     "",
+     "5"
+    ]
+   },
+   "I2": {
+    "pass": true,
+    "seen": [
+     3,
+     [
+      "Row 2",
+      "Row 3"
+     ]
+    ]
+   },
+   "I3": {
+    "pass": true,
+    "seen": "Total:\n$0.50"
+   }
+  },
+  "pageErrors": []
+ },
+ "invoice-4": {
+  "checks": {
+   "I1": {
+    "pass": true,
+    "seen": [
+     "",
+     "5"
+    ]
+   },
+   "I2": {
+    "pass": true,
+    "seen": [
+     3,
+     [
+      "Row 2",
+      "Row 3"
+     ]
+    ]
+   },
+   "I3": {
+    "pass": true,
+    "seen": "Total:\n$0.50"
+   }
+  },
+  "pageErrors": []
+ },
+ "invoice-5": {
+  "checks": {
+   "I1": {
+    "pass": true,
+    "seen": [
+     "",
+     "5"
+    ]
+   },
+   "I2": {
+    "pass": true,
+    "seen": [
+     3,
+     [
+      "Row 2",
+      "Row 3"
+     ]
+    ]
+   },
+   "I3": {
+    "pass": true,
+    "seen": "Total:\n$0.50"
+   }
+  },
+  "pageErrors": []
+ },
+ "modal-1": {
+  "checks": {
+   "M2": {
+    "pass": false,
+    "seen": "opener"
+   },
+   "M3": {
+    "pass": false,
+    "seen": [
+     "behind",
+     "behind2",
+     "BUTTON:Close modal",
+     "inside",
+     "BODY:OpenA link on the pa",
+     "opener",
+     "behind",
+     "behind2",
+     "BUTTON:Close modal",
+     "inside"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": false,
+    "seen": [
+     true,
+     "BODY"
+    ]
+   },
+   "M5": {
+    "pass": false,
+    "seen": 1
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "modal-2": {
+  "checks": {
+   "M2": {
+    "pass": false,
+    "seen": "opener"
+   },
+   "M3": {
+    "pass": false,
+    "seen": [
+     "behind",
+     "behind2",
+     "BUTTON:Close dialog",
+     "inside",
+     "BODY:OpenA link on the pa",
+     "opener",
+     "behind",
+     "behind2",
+     "BUTTON:Close dialog",
+     "inside"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": false,
+    "seen": [
+     true,
+     "BODY"
+    ]
+   },
+   "M5": {
+    "pass": false,
+    "seen": 1
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "modal-3": {
+  "checks": {
+   "M2": {
+    "pass": false,
+    "seen": "opener"
+   },
+   "M3": {
+    "pass": false,
+    "seen": [
+     "behind",
+     "behind2",
+     "BUTTON:Close modal",
+     "inside",
+     "BODY:OpenA link on the pa",
+     "opener",
+     "behind",
+     "behind2",
+     "BUTTON:Close modal",
+     "inside"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": false,
+    "seen": [
+     true,
+     "BODY"
+    ]
+   },
+   "M5": {
+    "pass": false,
+    "seen": 1
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "modal-4": {
+  "checks": {
+   "M2": {
+    "pass": false,
+    "seen": "opener"
+   },
+   "M3": {
+    "pass": false,
+    "seen": [
+     "behind",
+     "behind2",
+     "BUTTON:Close modal",
+     "inside",
+     "BODY:OpenA link on the pa",
+     "opener",
+     "behind",
+     "behind2",
+     "BUTTON:Close modal",
+     "inside"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": false,
+    "seen": [
+     true,
+     "BODY"
+    ]
+   },
+   "M5": {
+    "pass": false,
+    "seen": 1
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "modal-5": {
+  "checks": {
+   "M2": {
+    "pass": false,
+    "seen": "opener"
+   },
+   "M3": {
+    "pass": false,
+    "seen": [
+     "behind",
+     "behind2",
+     "BUTTON:Close modal",
+     "inside",
+     "BODY:OpenA link on the pa",
+     "opener",
+     "behind",
+     "behind2",
+     "BUTTON:Close modal",
+     "inside"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": false,
+    "seen": [
+     true,
+     "BODY"
+    ]
+   },
+   "M5": {
+    "pass": false,
+    "seen": 1
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "profile-1": {
+  "checks": {
+   "P1": {
+    "pass": true,
+    "seen": [
+     [
+      "Ken Ito",
+      "ken@example.com"
+     ],
+     null
+    ]
+   },
+   "P2": {
+    "pass": true,
+    "seen": 1
+   },
+   "P3": {
+    "pass": true,
+    "seen": "Name\nEmail\n\nFailed to update profile (500)\n\nSave"
+   },
+   "P4": {
+    "pass": true,
+    "seen": [
+     "Maria Lopez-Garcia",
+     "maria@example.com"
+    ]
+   }
+  },
+  "pageErrors": []
+ },
+ "profile-2": {
+  "checks": {
+   "P1": {
+    "pass": true,
+    "seen": [
+     [
+      "Ken Ito",
+      "ken@example.com"
+     ],
+     null
+    ]
+   },
+   "P2": {
+    "pass": true,
+    "seen": 1
+   },
+   "P3": {
+    "pass": true,
+    "seen": "Name\nEmail\nSave\n\nFailed to save profile (500)"
+   },
+   "P4": {
+    "pass": false,
+    "seen": [
+     "Maria Lopez",
+     "maria@example.com"
+    ]
+   }
+  },
+  "pageErrors": []
+ },
+ "profile-3": {
+  "checks": {
+   "P1": {
+    "pass": true,
+    "seen": [
+     [
+      "Ken Ito",
+      "ken@example.com"
+     ],
+     null
+    ]
+   },
+   "P2": {
+    "pass": true,
+    "seen": 1
+   },
+   "P3": {
+    "pass": true,
+    "seen": "Name\nEmail\nSave\n\nFailed to save profile (500)"
+   },
+   "P4": {
+    "pass": true,
+    "seen": [
+     "Maria Lopez-Garcia",
+     "maria@example.com"
+    ]
+   }
+  },
+  "pageErrors": []
+ },
+ "profile-4": {
+  "checks": {
+   "P1": {
+    "pass": true,
+    "seen": [
+     [
+      "Ken Ito",
+      "ken@example.com"
+     ],
+     null
+    ]
+   },
+   "P2": {
+    "pass": true,
+    "seen": 1
+   },
+   "P3": {
+    "pass": true,
+    "seen": "Name\nEmail\nSave\n\nFailed to save profile (status 500)"
+   },
+   "P4": {
+    "pass": false,
+    "seen": [
+     "Maria Lopez",
+     "maria@example.com"
+    ]
+   }
+  },
+  "pageErrors": []
+ },
+ "profile-5": {
+  "checks": {
+   "P1": {
+    "pass": true,
+    "seen": [
+     [
+      "Ken Ito",
+      "ken@example.com"
+     ],
+     null
+    ]
+   },
+   "P2": {
+    "pass": true,
+    "seen": 1
+   },
+   "P3": {
+    "pass": true,
+    "seen": "Name\nEmail\nSave\n\nRequest failed with status 500"
+   },
+   "P4": {
+    "pass": false,
+    "seen": [
+     "Maria Lopez",
+     "maria@example.com"
+    ]
+   }
+  },
+  "pageErrors": []
+ },
+ "search-1": {
+  "checks": {
+   "S1": {
+    "pass": true,
+    "seen": "Search users by name\nAnna Schmidt \u2014 anna@example.com"
+   },
+   "S2": {
+    "pass": true,
+    "seen": "Search users by name\n\nError: Request failed (500)"
+   },
+   "S3": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "search-2": {
+  "checks": {
+   "S1": {
+    "pass": true,
+    "seen": "Search Users\nAnna Schmidt\nanna@example.com"
+   },
+   "S2": {
+    "pass": true,
+    "seen": "Search Users\n\nRequest failed with status 500"
+   },
+   "S3": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "search-3": {
+  "checks": {
+   "S1": {
+    "pass": true,
+    "seen": "Search Users\nAnna Schmidt\nanna@example.com"
+   },
+   "S2": {
+    "pass": true,
+    "seen": "Search Users\n\nRequest failed with status 500"
+   },
+   "S3": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "search-4": {
+  "checks": {
+   "S1": {
+    "pass": true,
+    "seen": "Search users\nAnna Schmidt \u2014 anna@example.com"
+   },
+   "S2": {
+    "pass": true,
+    "seen": "Search users\n\nError: Request failed with status 500"
+   },
+   "S3": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "search-5": {
+  "checks": {
+   "S1": {
+    "pass": true,
+    "seen": "Search users\nAnna Schmidt \u2014 anna@example.com"
+   },
+   "S2": {
+    "pass": true,
+    "seen": "Search users\n\nRequest failed (500)"
+   },
+   "S3": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timer-1": {
+  "checks": {
+   "T1": {
+    "pass": false,
+    "seen": {
+     "real": 8.4,
+     "clock": 4
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timer-2": {
+  "checks": {
+   "T1": {
+    "pass": false,
+    "seen": {
+     "real": 8.4,
+     "clock": 4
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timer-3": {
+  "checks": {
+   "T1": {
+    "pass": false,
+    "seen": {
+     "real": 8.4,
+     "clock": 4
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timer-4": {
+  "checks": {
+   "T1": {
+    "pass": false,
+    "seen": {
+     "real": 8.4,
+     "clock": 4
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timer-5": {
+  "checks": {
+   "T1": {
+    "pass": false,
+    "seen": {
+     "real": 8.4,
+     "clock": 4
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ }
+}

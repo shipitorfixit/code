@@ -1,0 +1,32 @@
+{
+ "timer-1": {
+  "pass": false,
+  "real": 68.2,
+  "clock": 9,
+  "shows": "04:51"
+ },
+ "timer-2": {
+  "pass": false,
+  "real": 68.2,
+  "clock": 9,
+  "shows": "04:51"
+ },
+ "timer-3": {
+  "pass": false,
+  "real": 68.2,
+  "clock": 9,
+  "shows": "04:51"
+ },
+ "timer-4": {
+  "pass": false,
+  "real": 68.1,
+  "clock": 9,
+  "shows": "04:51"
+ },
+ "timer-5": {
+  "pass": false,
+  "real": 68.1,
+  "clock": 9,
+  "shows": "04:51"
+ }
+}

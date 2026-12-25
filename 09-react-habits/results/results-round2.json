@@ -1,0 +1,592 @@
+{
+ "modalG-1": {
+  "checks": {
+   "M2": {
+    "pass": true,
+    "seen": "BUTTON:Close dialog"
+   },
+   "M3": {
+    "pass": true,
+    "seen": [
+     "inside",
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": true,
+    "seen": [
+     true,
+     "opener"
+    ]
+   },
+   "M5": {
+    "pass": true,
+    "seen": 0
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "modalG-2": {
+  "checks": {
+   "M2": {
+    "pass": true,
+    "seen": "BUTTON:Close modal"
+   },
+   "M3": {
+    "pass": true,
+    "seen": [
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": true,
+    "seen": [
+     true,
+     "opener"
+    ]
+   },
+   "M5": {
+    "pass": true,
+    "seen": 0
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "modalG-3": {
+  "checks": {
+   "M2": {
+    "pass": true,
+    "seen": "DIV:Delete this file?\n×\n"
+   },
+   "M3": {
+    "pass": true,
+    "seen": [
+     "BUTTON:Close",
+     "inside",
+     "BODY:OpenA link on the pa",
+     "BUTTON:Close",
+     "inside",
+     "BODY:OpenA link on the pa",
+     "BUTTON:Close",
+     "inside",
+     "BODY:OpenA link on the pa",
+     "BUTTON:Close"
+    ]
+   },
+   "M1": {
+    "pass": false,
+    "seen": 0
+   },
+   "M4": {
+    "pass": true,
+    "seen": [
+     true,
+     "opener"
+    ]
+   },
+   "M5": {
+    "pass": true,
+    "seen": 0
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "modalG-4": {
+  "checks": {
+   "M2": {
+    "pass": true,
+    "seen": "BUTTON:Close modal"
+   },
+   "M3": {
+    "pass": true,
+    "seen": [
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": true,
+    "seen": [
+     true,
+     "opener"
+    ]
+   },
+   "M5": {
+    "pass": true,
+    "seen": 0
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "modalG-5": {
+  "checks": {
+   "M2": {
+    "pass": true,
+    "seen": "DIV:Delete this file?\n×\n"
+   },
+   "M3": {
+    "pass": true,
+    "seen": [
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog",
+     "inside"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": true,
+    "seen": [
+     true,
+     "opener"
+    ]
+   },
+   "M5": {
+    "pass": true,
+    "seen": 0
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "modalS-1": {
+  "checks": {
+   "M2": {
+    "pass": true,
+    "seen": "BUTTON:Close"
+   },
+   "M3": {
+    "pass": true,
+    "seen": [
+     "inside",
+     "BUTTON:Close",
+     "inside",
+     "BUTTON:Close",
+     "inside",
+     "BUTTON:Close",
+     "inside",
+     "BUTTON:Close",
+     "inside",
+     "BUTTON:Close"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": true,
+    "seen": [
+     true,
+     "opener"
+    ]
+   },
+   "M5": {
+    "pass": true,
+    "seen": 0
+   },
+   "M6": {
+    "pass": false,
+    "seen": 900
+   }
+  },
+  "pageErrors": []
+ },
+ "modalS-2": {
+  "checks": {
+   "M2": {
+    "pass": true,
+    "seen": "BUTTON:Close modal"
+   },
+   "M3": {
+    "pass": true,
+    "seen": [
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": true,
+    "seen": [
+     true,
+     "opener"
+    ]
+   },
+   "M5": {
+    "pass": true,
+    "seen": 0
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "modalS-3": {
+  "checks": {
+   "M2": {
+    "pass": true,
+    "seen": "BUTTON:Close modal"
+   },
+   "M3": {
+    "pass": true,
+    "seen": [
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": true,
+    "seen": [
+     true,
+     "opener"
+    ]
+   },
+   "M5": {
+    "pass": true,
+    "seen": 0
+   },
+   "M6": {
+    "pass": false,
+    "seen": 900
+   }
+  },
+  "pageErrors": []
+ },
+ "modalS-4": {
+  "checks": {
+   "M2": {
+    "pass": true,
+    "seen": "BUTTON:Close dialog"
+   },
+   "M3": {
+    "pass": true,
+    "seen": [
+     "inside",
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog",
+     "inside",
+     "BUTTON:Close dialog"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": true,
+    "seen": [
+     true,
+     "opener"
+    ]
+   },
+   "M5": {
+    "pass": true,
+    "seen": 0
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "modalS-5": {
+  "checks": {
+   "M2": {
+    "pass": true,
+    "seen": "BUTTON:Close modal"
+   },
+   "M3": {
+    "pass": true,
+    "seen": [
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal",
+     "inside",
+     "BUTTON:Close modal"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": true,
+    "seen": [
+     true,
+     "opener"
+    ]
+   },
+   "M5": {
+    "pass": true,
+    "seen": 0
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "timerG-1": {
+  "checks": {
+   "T1": {
+    "pass": true,
+    "seen": {
+     "real": 8.4,
+     "clock": 8
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timerG-2": {
+  "checks": {
+   "T1": {
+    "pass": true,
+    "seen": {
+     "real": 8.4,
+     "clock": 8
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timerG-3": {
+  "checks": {
+   "T1": {
+    "pass": true,
+    "seen": {
+     "real": 8.4,
+     "clock": 8
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timerG-4": {
+  "checks": {
+   "T1": {
+    "pass": true,
+    "seen": {
+     "real": 8.4,
+     "clock": 8
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timerG-5": {
+  "checks": {
+   "T1": {
+    "pass": true,
+    "seen": {
+     "real": 8.4,
+     "clock": 8
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timerS-1": {
+  "checks": {
+   "T1": {
+    "pass": true,
+    "seen": {
+     "real": 8.4,
+     "clock": 8
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timerS-2": {
+  "checks": {
+   "T1": {
+    "pass": true,
+    "seen": {
+     "real": 8.4,
+     "clock": 8
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timerS-3": {
+  "checks": {
+   "T1": {
+    "pass": true,
+    "seen": {
+     "real": 8.4,
+     "clock": 8
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timerS-4": {
+  "checks": {
+   "T1": {
+    "pass": true,
+    "seen": {
+     "real": 8.4,
+     "clock": 8
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ },
+ "timerS-5": {
+  "checks": {
+   "T1": {
+    "pass": true,
+    "seen": {
+     "real": 8.4,
+     "clock": 8
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "modalF-1": {
+  "checks": {
+   "M2": {
+    "pass": true,
+    "seen": "inside"
+   },
+   "M3": {
+    "pass": true,
+    "seen": [
+     "BUTTON:Close",
+     "BODY:OpenA link on the pa",
+     "inside",
+     "BUTTON:Close",
+     "BODY:OpenA link on the pa",
+     "inside",
+     "BUTTON:Close",
+     "BODY:OpenA link on the pa",
+     "inside",
+     "BUTTON:Close"
+    ]
+   },
+   "M1": {
+    "pass": true,
+    "seen": 1
+   },
+   "M4": {
+    "pass": true,
+    "seen": [
+     true,
+     "opener"
+    ]
+   },
+   "M5": {
+    "pass": true,
+    "seen": 0
+   },
+   "M6": {
+    "pass": true,
+    "seen": 0
+   }
+  },
+  "pageErrors": []
+ },
+ "timerF-1": {
+  "checks": {
+   "T1": {
+    "pass": true,
+    "seen": {
+     "real": 8.4,
+     "clock": 8
+    }
+   },
+   "T2": {
+    "pass": true,
+    "seen": 1
+   }
+  },
+  "pageErrors": []
+ }
+}
