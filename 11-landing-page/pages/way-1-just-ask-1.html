@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tidy Lunch — One Healthy Office Lunch, $9 · Austin &amp; Dallas</title>
+  <meta name="description" content="One healthy lunch delivered to small offices in Austin and Dallas, Monday to Thursday. $9 per person. Minimum 5 people. Join the waitlist." />
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --bg-alt: #F2EFE7;
+      --surface: #FFFFFF;
+      --sage: #E9EFEA;
+      --ink: #191E1B;
+      --ink-muted: #525B55;
+      --line: #E0DBD0;
+      --line-strong: #C9C2B3;
+      --green: #1B4332;
+      --green-hover: #143225;
+      --green-soft: #2D6A4F;
+      --accent: #D45D3A;
+      --accent-soft: #FBECE7;
+      --gold: #C89B3C;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 10px rgba(25, 30, 27, 0.04);
+      --shadow-md: 0 12px 34px rgba(25, 30, 27, 0.07);
+      --shadow-lg: 0 24px 60px rgba(27, 67, 50, 0.12);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --max-w: 1140px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 243, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(224, 219, 208, 0.7);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--green);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-hover);
+      box-shadow: 0 6px 20px rgba(27, 67, 50, 0.24);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 13.5px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 72px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sage);
+      border: 1px solid #D3DDD5;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(212, 93, 58, 0.18);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5.2vw, 4rem);
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 520px;
+      margin: 0 0 28px;
+    }
+
+    .hero-sub strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Waitlist Card / Form */
+    .waitlist-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      max-width: 540px;
+    }
+
+    .city-toggle {
+      display: inline-flex;
+      background: var(--bg-alt);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .city-option {
+      border: 0;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .city-option[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--green);
+      box-shadow: 0 1px 4px rgba(25, 30, 27, 0.08);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .email-input {
+      flex: 1;
+      min-width: 0;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: #FFFEFC;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .email-input::placeholder {
+      color: #848C86;
+    }
+
+    .email-input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(27, 67, 50, 0.12);
+    }
+
+    .form-submit {
+      height: 48px;
+      padding: 0 24px;
+      font-size: 15px;
+    }
+
+    .form-hint {
+      margin: 10px 4px 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .form-error {
+      margin: 8px 4px 0;
+      font-size: 13px;
+      color: #B43B1B;
+      font-weight: 500;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    /* Success State */
+    .waitlist-success {
+      display: none;
+      padding: 6px 2px 2px;
+    }
+
+    .waitlist-success.visible {
+      display: block;
+    }
+
+    .waitlist-form.hidden {
+      display: none;
+    }
+
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+
+    .success-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .success-text strong {
+      color: var(--ink);
+    }
+
+    .success-reset {
+      margin-top: 10px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .demo-note {
+      display: block;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #778079;
+    }
+
+    /* Fact pills under hero form */
+    .facts-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 20px;
+      margin-top: 28px;
+      max-width: 520px;
+    }
+
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      border-left: 2px solid var(--line-strong);
+      padding-left: 12px;
+    }
+
+    .fact-val {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .fact-label {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Hero Visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .bento-stage {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, #EAEFE9 0%, #F4EFE3 100%);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .bento-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 16px 26px rgba(27, 67, 50, 0.14));
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .float-chip {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .float-chip strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    .float-chip span {
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+
+    .chip-top {
+      top: 18px;
+      right: -8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chip-bottom {
+      bottom: 20px;
+      left: -8px;
+    }
+
+    .chip-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Section shared styles */
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--green-soft);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 600px;
+      margin: 0;
+    }
+
+    .section-head {
+      margin-bottom: 40px;
+    }
+
+    /* Contrast Strip (Why one lunch?) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .compare-card {
+      border-radius: var(--radius-md);
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .compare-card.tidy {
+      background: var(--green);
+      color: #F4F7F4;
+      border-color: var(--green);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .compare-card h3 {
+      margin: 0 0 16px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .compare-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-alt);
+      color: var(--ink-muted);
+    }
+
+    .compare-card.tidy .compare-tag {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .compare-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      font-size: 15px;
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--ink-muted);
+    }
+
+    .compare-card.tidy .compare-list li {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .list-icon {
+      flex-shrink: 0;
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Sample Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--line-strong);
+    }
+
+    .menu-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .day-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .menu-glyph {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .menu-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .menu-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .menu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tag-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: var(--green);
+    }
+
+    .sample-disclaimer {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Pricing & Team Estimator */
+    .pricing-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .price-figure {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-num {
+      font-family: var(--font-serif);
+      font-size: clamp(3.2rem, 6vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--green);
+      letter-spacing: -0.03em;
+    }
+
+    .price-unit {
+      font-size: 16px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .price-checks {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .price-checks li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .calc-card {
+      background: var(--sage);
+      border: 1px solid #CFDDD2;
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .calc-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .calc-header h3 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--green);
+    }
+
+    .team-badge {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--green);
+      border: 1px solid #C6D5CA;
+    }
+
+    .slider-wrap {
+      margin: 6px 0 4px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #C7D6CB;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.3);
+      cursor: pointer;
+    }
+
+    .slider-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    .calc-totals {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .total-box {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid #D3DFD6;
+    }
+
+    .total-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .total-amount {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1.1;
+    }
+
+    .total-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .step-card {
+      padding: 26px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 760px;
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 0;
+      font-weight: 600;
+      font-size: 16.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--ink);
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      line-height: 1;
+      color: var(--green);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      background: var(--sage);
+    }
+
+    .faq-answer {
+      padding: 0 36px 20px 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* Bottom CTA */
+    .cta-section {
+      padding: 40px 0 88px;
+    }
+
+    .cta-card {
+      background: var(--green);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 48px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cta-card h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.12;
+      margin: 0 auto 14px;
+      max-width: 560px;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-card > p {
+      margin: 0 auto 28px;
+      max-width: 480px;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 16px;
+    }
+
+    .cta-card .waitlist-box {
+      margin: 0 auto;
+      text-align: left;
+      color: var(--ink);
+      border: 0;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+    }
+
+    .cta-card .cities-line {
+      margin-top: 22px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bento-svg { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .form-row {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .facts-row {
+        grid-template-columns: repeat(4, auto);
+        gap: 24px;
+        max-width: none;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .compare-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .cta-card {
+        padding: 64px 48px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hero {
+        padding: 64px 0 88px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 56px;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .pricing-wrap {
+        grid-template-columns: 0.92fr 1.08fr;
+      }
+
+      .chip-top {
+        right: -18px;
+      }
+
+      .chip-bottom {
+        left: -20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Tidy Lunch home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="#1B4332"/>
+          <rect x="7" y="7" width="8.5" height="8.5" rx="2.2" fill="#E9EFEA"/>
+          <rect x="17.5" y="7" width="7.5" height="8.5" rx="2.2" fill="#D45D3A"/>
+          <rect x="7" y="17.5" width="18" height="7.5" rx="2.2" fill="#C89B3C"/>
+        </svg>
+        <span>Tidy Lunch</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#why">Why one lunch</a>
+        <a href="#menu">Sample week</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="#join" class="btn btn-primary btn-sm">Join waitlist</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Opening soon · Austin &amp; Dallas only
+          </div>
+
+          <h1>One healthy lunch.<br /><em>Delivered tidy.</em></h1>
+
+          <p class="hero-sub">
+            Skip the daily Slack poll and overpriced delivery apps. We bring <strong>one fresh, balanced meal</strong> to small offices Monday through Thursday — just <strong>$9 per person</strong>, minimum 5 people.
+          </p>
+
+          <!-- Primary Waitlist Box -->
+          <div class="waitlist-box" data-waitlist-box>
+            <form class="waitlist-form" novalidate>
+              <div class="city-toggle" role="group" aria-label="Choose your city">
+                <button type="button" class="city-option" data-city="Austin" aria-pressed="true">Austin</button>
+                <button type="button" class="city-option" data-city="Dallas" aria-pressed="false">Dallas</button>
+              </div>
+              <div class="form-row">
+                <label class="sr-only" for="hero-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Work email</label>
+                <input
+                  id="hero-email"
+                  type="email"
+                  name="email"
+                  class="email-input"
+                  placeholder="you@yourcompany.com"
+                  autocomplete="email"
+                  required
+                />
+                <button type="submit" class="btn btn-primary form-submit">Join the waitlist</button>
+              </div>
+              <p class="form-error" role="alert"></p>
+              <p class="form-hint">We haven't opened yet. Drop your email for first dibs when we launch.</p>
+            </form>
+
+            <div class="waitlist-success" aria-live="polite">
+              <div class="success-badge">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="10" fill="#1B4332"/>
+                  <path d="M6 10.2L8.6 12.8L14.2 7.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>You're on the waitlist!</span>
+              </div>
+              <p class="success-text">
+                We saved <strong data-saved-email></strong> for <strong data-saved-city></strong>. We'll reach out before we open our doors.
+              </p>
+              <button type="button" class="success-reset">Use a different email</button>
+              <span class="demo-note">Preview mode: stored in this browser's localStorage (no backend connected yet).</span>
+            </div>
+          </div>
+
+          <div class="facts-row" aria-label="Key details">
+            <div class="fact-item">
+              <span class="fact-val">$9</span>
+              <span class="fact-label">per person</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-val">Mon–Thu</span>
+              <span class="fact-label">delivery days</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-val">5+ people</span>
+              <span class="fact-label">minimum order</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-val">ATX &amp; DFW</span>
+              <span class="fact-label">service areas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom inline SVG Lunch Box Illustration -->
+        <div class="hero-visual">
+          <div class="bento-stage">
+            <svg class="bento-svg" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a tidy healthy bento lunch box with grains, greens, roasted protein, avocado, and citrus">
+              <!-- Outer bento box shadow/tray -->
+              <rect x="34" y="54" width="352" height="312" rx="34" fill="#1B4332"/>
+              <rect x="48" y="68" width="324" height="284" rx="24" fill="#23523E"/>
+
+              <!-- Left Main Compartment: Warm grain & roasted salmon/herb protein -->
+              <rect x="64" y="84" width="166" height="252" rx="18" fill="#FAF6EE"/>
+              <!-- Grain bed texture -->
+              <circle cx="110" cy="145" r="46" fill="#EFE4CC"/>
+              <circle cx="164" cy="160" r="42" fill="#E8DAB9"/>
+              <circle cx="136" cy="238" r="56" fill="#EFE4CC"/>
+              <!-- Grain flecks -->
+              <g fill="#C9B382">
+                <ellipse cx="96" cy="138" rx="3" ry="1.8" transform="rotate(-25 96 138)"/>
+                <ellipse cx="118" cy="124" rx="3" ry="1.8" transform="rotate(15 118 124)"/>
+                <ellipse cx="176" cy="148" rx="3" ry="1.8" transform="rotate(40 176 148)"/>
+                <ellipse cx="154" cy="176" rx="3" ry="1.8" transform="rotate(-15 154 176)"/>
+                <ellipse cx="114" cy="264" rx="3" ry="1.8" transform="rotate(20 114 264)"/>
+                <ellipse cx="158" cy="272" rx="3" ry="1.8" transform="rotate(-30 158 272)"/>
+                <ellipse cx="134" cy="282" rx="3" ry="1.8" transform="rotate(5 134 282)"/>
+              </g>
+
+              <!-- Roasted Salmon Fillet -->
+              <path d="M88 186C88 164 110 150 148 150C186 150 208 166 208 186C208 214 190 232 148 232C106 232 88 214 88 186Z" fill="#DF724E"/>
+              <path d="M100 176C124 170 166 170 194 178" stroke="#F4B299" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+              <path d="M98 192C126 186 168 186 196 194" stroke="#F4B299" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+              <path d="M108 208C132 203 166 203 188 210" stroke="#F4B299" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+              <!-- Char & herbs -->
+              <ellipse cx="122" cy="164" rx="9" ry="5" fill="#B64B2B" opacity="0.45"/>
+              <ellipse cx="174" cy="212" rx="10" ry="5" fill="#B64B2B" opacity="0.38"/>
+              <circle cx="144" cy="184" r="3.5" fill="#2D6A4F"/>
+              <circle cx="158" cy="176" r="2.5" fill="#2D6A4F"/>
+              <circle cx="132" cy="200" r="2.8" fill="#2D6A4F"/>
+
+              <!-- Sliced Avocado Fan -->
+              <path d="M92 276C92 252 114 238 134 246C146 251 148 268 136 286C124 304 92 300 92 276Z" fill="#6F9A52"/>
+              <path d="M102 274C102 258 118 249 128 254C135 258 136 270 128 282C120 294 102 290 102 274Z" fill="#BDD28A"/>
+              <path d="M126 284C126 260 148 246 168 254C180 259 182 276 170 294C158 312 126 308 126 284Z" fill="#5D8743"/>
+              <path d="M136 282C136 266 152 257 162 262C169 266 170 278 162 290C154 302 136 298 136 282Z" fill="#C9DC95"/>
+
+              <!-- Pickled red onion accents -->
+              <path d="M174 260C188 260 198 270 196 284" stroke="#B85372" stroke-width="5" stroke-linecap="round"/>
+              <path d="M182 252C198 254 208 266 206 282" stroke="#D17792" stroke-width="4.5" stroke-linecap="round"/>
+
+              <!-- Sesame seeds -->
+              <circle cx="104" cy="118" r="2.2" fill="#4E3F2C"/>
+              <circle cx="192" cy="118" r="2.2" fill="#4E3F2C"/>
+              <circle cx="152" cy="122" r="2" fill="#4E3F2C"/>
+
+              <!-- Top Right Compartment: Crisp greens & cucumber & tomatoes -->
+              <rect x="242" y="84" width="114" height="142" rx="18" fill="#FAF6EE"/>
+              <!-- Salad leaves -->
+              <circle cx="282" cy="134" r="28" fill="#4A8B5E"/>
+              <circle cx="318" cy="138" r="24" fill="#63A470"/>
+              <circle cx="288" cy="176" r="26" fill="#3B7A4E"/>
+              <circle cx="318" cy="178" r="22" fill="#77B57E"/>
+              <!-- Cucumbers -->
+              <circle cx="284" cy="138" r="15" fill="#BFE0B2" stroke="#4D8A4F" stroke-width="3"/>
+              <circle cx="318" cy="182" r="13" fill="#BFE0B2" stroke="#4D8A4F" stroke-width="2.5"/>
+              <!-- Cherry tomatoes -->
+              <circle cx="316" cy="132" r="11" fill="#D45D3A"/>
+              <circle cx="313" cy="128" r="3" fill="#F29B80"/>
+              <circle cx="278" cy="186" r="10" fill="#E36D4B"/>
+              <circle cx="275" cy="182" r="2.5" fill="#F5A890"/>
+
+              <!-- Bottom Right Compartment: Lemon wedge & herby dressing cup -->
+              <rect x="242" y="238" width="114" height="98" rx="18" fill="#FAF6EE"/>
+              <!-- Dressing ramekin -->
+              <circle cx="280" cy="287" r="26" fill="#E6E1D5"/>
+              <circle cx="280" cy="287" r="20" fill="#D7B14A"/>
+              <circle cx="274" cy="281" r="2.2" fill="#2D6A4F"/>
+              <circle cx="287" cy="292" r="2" fill="#2D6A4F"/>
+              <circle cx="283" cy="279" r="1.6" fill="#2D6A4F"/>
+              <!-- Lemon wedge -->
+              <path d="M312 262C334 260 344 278 340 302C338 308 332 308 328 304L308 272C306 268 308 262 312 262Z" fill="#F3C94B"/>
+              <path d="M314 268C329 267 336 280 333 297L314 268Z" fill="#FFF0A8"/>
+              <line x1="322" y1="281" x2="334" y2="279" stroke="#F3C94B" stroke-width="2"/>
+              <line x1="326" y1="288" x2="335" y2="288" stroke="#F3C94B" stroke-width="2"/>
+
+              <!-- Subtle top highlight on box rim -->
+              <rect x="34" y="54" width="352" height="312" rx="34" stroke="#356D53" stroke-width="2" opacity="0.5"/>
+            </svg>
+
+            <div class="float-chip chip-top" aria-hidden="true">
+              <div class="chip-icon">$9</div>
+              <div>
+                <strong>Flat per person</strong>
+                <span>No menu guesswork</span>
+              </div>
+            </div>
+
+            <div class="float-chip chip-bottom" aria-hidden="true">
+              <strong>Mon – Thu rhythm</strong>
+              <span>Made for teams of 5+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why one lunch -->
+    <section id="why" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Why one lunch?</div>
+          <h2 class="section-title">Less decision fatigue. Better food.</h2>
+          <p class="section-lead">When you serve one thoughtful meal a day instead of 40 takeout options, quality goes up and the price drops to $9.</p>
+        </div>
+
+        <div class="compare-grid reveal">
+          <div class="compare-card">
+            <h3>
+              The usual office lunch
+              <span class="compare-tag">Messy</span>
+            </h3>
+            <ul class="compare-list">
+              <li>
+                <svg class="list-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="#B7B0A1" stroke-width="1.5"/><path d="M6.5 6.5L11.5 11.5M11.5 6.5L6.5 11.5" stroke="#8C8577" stroke-width="1.5" stroke-linecap="round"/></svg>
+                20 minutes spent asking "where should we order?"
+              </li>
+              <li>
+                <svg class="list-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="#B7B0A1" stroke-width="1.5"/><path d="M6.5 6.5L11.5 11.5M11.5 6.5L6.5 11.5" stroke="#8C8577" stroke-width="1.5" stroke-linecap="round"/></svg>
+                $18+ per meal after delivery fees and markups
+              </li>
+              <li>
+                <svg class="list-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="#B7B0A1" stroke-width="1.5"/><path d="M6.5 6.5L11.5 11.5M11.5 6.5L6.5 11.5" stroke="#8C8577" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Three different drivers arriving at different times
+              </li>
+              <li>
+                <svg class="list-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="#B7B0A1" stroke-width="1.5"/><path d="M6.5 6.5L11.5 11.5M11.5 6.5L6.5 11.5" stroke="#8C8577" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Heavy takeout that slows down the afternoon
+              </li>
+            </ul>
+          </div>
+
+          <div class="compare-card tidy">
+            <h3>
+              Tidy Lunch
+              <span class="compare-tag">Simple</span>
+            </h3>
+            <ul class="compare-list">
+              <li>
+                <svg class="list-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3B7A5D"/><path d="M5.5 9.2L7.8 11.5L12.6 6.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                One healthy, chef-built lunch — zero polls needed
+              </li>
+              <li>
+                <svg class="list-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3B7A5D"/><path d="M5.5 9.2L7.8 11.5L12.6 6.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Flat $9 per person for teams of 5 or more
+              </li>
+              <li>
+                <svg class="list-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3B7A5D"/><path d="M5.5 9.2L7.8 11.5L12.6 6.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Delivered together to your office, Monday to Thursday
+              </li>
+              <li>
+                <svg class="list-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#3B7A5D"/><path d="M5.5 9.2L7.8 11.5L12.6 6.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Built for small offices in Austin and Dallas
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample Week -->
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">A sample week</div>
+          <h2 class="section-title">Fresh, real food. Never boring.</h2>
+          <p class="section-lead">Each day brings one balanced lunch built with whole grains, greens, and clean protein. Here's an example of what Monday to Thursday looks like.</p>
+        </div>
+
+        <div class="menu-grid reveal">
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <span class="day-label">Monday</span>
+              <span class="menu-glyph" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="13" r="8" fill="#E9EFEA" stroke="#1B4332" stroke-width="1.6"/>
+                  <path d="M8 12C9.5 10 14.5 10 16 12" stroke="#2D6A4F" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="12" cy="15" r="2.2" fill="#D45D3A"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Lemon Herb Chicken &amp; Farro</h3>
+            <p>Roasted chicken breast over nutty farro, charred broccoli, cucumber, dill yogurt, and toasted almonds.</p>
+            <div class="menu-meta">
+              <span class="tag-pill">High protein</span>
+              <span class="tag-pill">Nut-free option</span>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <span class="day-label">Tuesday</span>
+              <span class="menu-glyph" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 13C4 17.4 7.6 20 12 20C16.4 20 20 17.4 20 13H4Z" fill="#EFE4CC" stroke="#1B4332" stroke-width="1.6"/>
+                  <circle cx="9.5" cy="10.5" r="2.5" fill="#D45D3A"/>
+                  <circle cx="14.5" cy="10" r="2.5" fill="#5D8743"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Smoky Sweet Potato Bowl</h3>
+            <p>Ancho-roasted sweet potato, black beans, cilantro-lime brown rice, pickled onion, and avocado crema.</p>
+            <div class="menu-meta">
+              <span class="tag-pill">Plant-based</span>
+              <span class="tag-pill">Gluten-free</span>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <span class="day-label">Wednesday</span>
+              <span class="menu-glyph" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="6" width="16" height="12" rx="4" fill="#FBECE7" stroke="#D45D3A" stroke-width="1.6"/>
+                  <path d="M7 11H17M7 14H13" stroke="#D45D3A" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Miso Ginger Salmon Rice</h3>
+            <p>Flaked roasted salmon, warm jasmine rice, snap peas, shredded carrot, sesame greens, and citrus-miso drizzle.</p>
+            <div class="menu-meta">
+              <span class="tag-pill">Dairy-free</span>
+              <span class="tag-pill">Omega-rich</span>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <span class="day-label">Thursday</span>
+              <span class="menu-glyph" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8" fill="#E9EFEA" stroke="#2D6A4F" stroke-width="1.6"/>
+                  <circle cx="12" cy="12" r="4" fill="#C89B3C"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Mediterranean Turkey Plate</h3>
+            <p>Spiced ground turkey, lemon-herb quinoa, roasted cherry tomatoes, olives, baby greens, and classic hummus.</p>
+            <div class="menu-meta">
+              <span class="tag-pill">Dairy-free</span>
+              <span class="tag-pill">Gluten-free</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="sample-disclaimer">Menus above are examples of our rotation. Final opening menus will be shared with the waitlist before launch.</p>
+      </div>
+    </section>
+
+    <!-- Pricing & Estimator -->
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Simple pricing</div>
+          <h2 class="section-title">One price. Zero surprises.</h2>
+          <p class="section-lead">Easy to expense, easy to approve. Just $9 per person, with a 5-person office minimum.</p>
+        </div>
+
+        <div class="pricing-wrap reveal">
+          <div class="price-card">
+            <div>
+              <div class="price-figure">
+                <span class="price-num">$9</span>
+                <span class="price-unit">/ person, per lunch</span>
+              </div>
+              <p style="margin:12px 0 0;color:var(--ink-muted);font-size:15px;">Everything you need for a tidy team lunch in Austin or Dallas.</p>
+            </div>
+
+            <ul class="price-checks">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#E9EFEA"/><path d="M5.5 9.2L7.8 11.5L12.6 6.7" stroke="#1B4332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Monday to Thursday deliveries
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#E9EFEA"/><path d="M5.5 9.2L7.8 11.5L12.6 6.7" stroke="#1B4332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                5-person minimum per office
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#E9EFEA"/><path d="M5.5 9.2L7.8 11.5L12.6 6.7" stroke="#1B4332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                One healthy daily dish — no menu sprawl
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#E9EFEA"/><path d="M5.5 9.2L7.8 11.5L12.6 6.7" stroke="#1B4332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Serving Austin and Dallas only
+              </li>
+            </ul>
+
+            <a href="#join" class="btn btn-primary" style="width:100%;">Reserve a waitlist spot</a>
+          </div>
+
+          <div class="calc-card">
+            <div>
+              <div class="calc-header">
+                <h3>Estimate your team's cost</h3>
+                <span class="team-badge" id="team-count-label">10 people</span>
+              </div>
+              <p style="margin:8px 0 22px;font-size:14.5px;color:var(--ink-muted);">Slide to match your small office headcount (minimum 5).</p>
+
+              <div class="slider-wrap">
+                <label for="team-slider" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Number of people in your office</label>
+                <input id="team-slider" type="range" min="5" max="30" step="1" value="10" />
+                <div class="slider-bounds">
+                  <span>5 people (min)</span>
+                  <span>30 people</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-totals">
+              <div class="total-box">
+                <div class="total-label">Per lunch day</div>
+                <div class="total-amount" id="daily-total">$90</div>
+                <div class="total-sub" id="daily-sub">10 × $9</div>
+              </div>
+              <div class="total-box">
+                <div class="total-label">Full week (Mon–Thu)</div>
+                <div class="total-amount" id="weekly-total">$360</div>
+                <div class="total-sub">4 lunches total</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">How it works</div>
+          <h2 class="section-title">Three steps to easier lunches.</h2>
+        </div>
+
+        <div class="steps-grid reveal">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Join the waitlist</h3>
+            <p>Leave your email and tell us whether your office is in Austin or Dallas. No commitment yet.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Get your launch invite</h3>
+            <p>When we open routes near your office, we'll email you with our opening menu and start date.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Eat well Mon–Thu</h3>
+            <p>Order for 5 or more people at $9 each. We drop one healthy lunch together at your office.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Questions</div>
+          <h2 class="section-title">Good to know.</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>
+              When are you opening?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">We haven't opened yet. We're building our first delivery routes in Austin and Dallas right now, and everyone on the waitlist will get an email first when we launch.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Which cities do you deliver to?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">Austin and Dallas only. Keeping our footprint focused lets us keep food fresh and hold the price at $9 per person.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Why only one lunch per day, Monday to Thursday?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">Cooking one great meal each day cuts waste, keeps prep super tight, and lets us offer healthy food for $9 instead of $18. And most small offices skip Friday lunches or eat out together.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              What is the minimum order?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">The minimum is 5 people ($45 per delivery day). We're built specifically for small offices.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              What happens after I join the waitlist?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">You're simply saving your spot to hear from us when we open in Austin or Dallas. No payment, no subscription, and no spam.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Waitlist Banner -->
+    <section id="join" class="cta-section">
+      <div class="container">
+        <div class="cta-card reveal">
+          <h2>Bring Tidy Lunch to your office first.</h2>
+          <p>We haven't opened yet. Join the waitlist and we'll let you know the moment we start delivering in Austin and Dallas.</p>
+
+          <div class="waitlist-box" data-waitlist-box>
+            <form class="waitlist-form" novalidate>
+              <div class="city-toggle" role="group" aria-label="Choose your city">
+                <button type="button" class="city-option" data-city="Austin" aria-pressed="true">Austin</button>
+                <button type="button" class="city-option" data-city="Dallas" aria-pressed="false">Dallas</button>
+              </div>
+              <div class="form-row">
+                <label for="bottom-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Work email</label>
+                <input
+                  id="bottom-email"
+                  type="email"
+                  name="email"
+                  class="email-input"
+                  placeholder="you@yourcompany.com"
+                  autocomplete="email"
+                  required
+                />
+                <button type="submit" class="btn btn-primary form-submit">Join the waitlist</button>
+              </div>
+              <p class="form-error" role="alert"></p>
+              <p class="form-hint">$9 per person · Mon–Thu · Minimum 5 people</p>
+            </form>
+
+            <div class="waitlist-success" aria-live="polite">
+              <div class="success-badge">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="10" fill="#1B4332"/>
+                  <path d="M6 10.2L8.6 12.8L14.2 7.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>You're on the waitlist!</span>
+              </div>
+              <p class="success-text">
+                We saved <strong data-saved-email></strong> for <strong data-saved-city></strong>. We'll reach out before we open our doors.
+              </p>
+              <button type="button" class="success-reset">Use a different email</button>
+              <span class="demo-note">Preview mode: stored in this browser's localStorage (no backend connected yet).</span>
+            </div>
+          </div>
+
+          <div class="cities-line">Coming soon to Austin, TX &amp; Dallas, TX</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand" style="font-size:16px;">
+        <svg class="brand-mark" style="width:24px;height:24px;" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="#1B4332"/>
+          <rect x="7" y="7" width="8.5" height="8.5" rx="2.2" fill="#E9EFEA"/>
+          <rect x="17.5" y="7" width="7.5" height="8.5" rx="2.2" fill="#D45D3A"/>
+          <rect x="7" y="17.5" width="18" height="7.5" rx="2.2" fill="#C89B3C"/>
+        </svg>
+        <span>Tidy Lunch</span>
+      </div>
+      <div>One healthy office lunch · Mon–Thu · $9/person · 5+ min · Austin &amp; Dallas</div>
+      <div>&copy; <span id="year"></span> Tidy Lunch</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "tidy_lunch_waitlist_entry";
+      const PRICE_PER_PERSON = 9;
+      const DAYS_PER_WEEK = 4; // Monday to Thursday
+
+      let selectedCity = "Austin";
+
+      // Footer year
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Synced waitlist boxes (hero + bottom)
+      const boxes = Array.from(document.querySelectorAll("[data-waitlist-box]"));
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      }
+
+      function syncCityButtons(city) {
+        selectedCity = city;
+        boxes.forEach((box) => {
+          box.querySelectorAll(".city-option").forEach((btn) => {
+            btn.setAttribute("aria-pressed", btn.dataset.city === city ? "true" : "false");
+          });
+        });
+      }
+
+      function showSuccessState(entry) {
+        boxes.forEach((box) => {
+          const form = box.querySelector(".waitlist-form");
+          const success = box.querySelector(".waitlist-success");
+          const emailOut = box.querySelector("[data-saved-email]");
+          const cityOut = box.querySelector("[data-saved-city]");
+          const errorEl = box.querySelector(".form-error");
+
+          form.classList.add("hidden");
+          success.classList.add("visible");
+          emailOut.textContent = entry.email;
+          cityOut.textContent = entry.city;
+          errorEl.textContent = "";
+          errorEl.classList.remove("visible");
+        });
+      }
+
+      function showFormState() {
+        boxes.forEach((box) => {
+          const form = box.querySelector(".waitlist-form");
+          const success = box.querySelector(".waitlist-success");
+          form.classList.remove("hidden");
+          success.classList.remove("visible");
+        });
+      }
+
+      // Restore previous signup from localStorage (no backend yet)
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.email && parsed.city) {
+            syncCityButtons(parsed.city);
+            showSuccessState(parsed);
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors (private browsing, etc.)
+      }
+
+      boxes.forEach((box) => {
+        const form = box.querySelector(".waitlist-form");
+        const input = box.querySelector(".email-input");
+        const errorEl = box.querySelector(".form-error");
+        const resetBtn = box.querySelector(".success-reset");
+
+        box.querySelectorAll(".city-option").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            syncCityButtons(btn.dataset.city);
+          });
+        });
+
+        input.addEventListener("input", () => {
+          if (errorEl.classList.contains("visible")) {
+            errorEl.textContent = "";
+            errorEl.classList.remove("visible");
+          }
+        });
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const email = input.value.trim();
+
+          if (!email) {
+            errorEl.textContent = "Please enter your email address.";
+            errorEl.classList.add("visible");
+            input.focus();
+            return;
+          }
+
+          if (!isValidEmail(email)) {
+            errorEl.textContent = "Please enter a valid email address (like name@company.com).";
+            errorEl.classList.add("visible");
+            input.focus();
+            return;
+          }
+
+          const entry = {
+            email,
+            city: selectedCity,
+            savedAt: new Date().toISOString()
+          };
+
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(entry));
+          } catch (e) {
+            // Ignore storage errors
+          }
+
+          showSuccessState(entry);
+        });
+
+        resetBtn.addEventListener("click", () => {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (e) {
+            // Ignore storage errors
+          }
+          showFormState();
+          boxes.forEach((b) => {
+            const inp = b.querySelector(".email-input");
+            if (inp) inp.value = "";
+          });
+          input.focus();
+        });
+      });
+
+      // Team cost estimator
+      const slider = document.getElementById("team-slider");
+      const teamLabel = document.getElementById("team-count-label");
+      const dailyTotalEl = document.getElementById("daily-total");
+      const dailySubEl = document.getElementById("daily-sub");
+      const weeklyTotalEl = document.getElementById("weekly-total");
+
+      function updateEstimate() {
+        const count = Number(slider.value);
+        const daily = count * PRICE_PER_PERSON;
+        const weekly = daily * DAYS_PER_WEEK;
+
+        teamLabel.textContent = count + " people";
+        dailyTotalEl.textContent = "$" + daily.toLocaleString("en-US");
+        dailySubEl.textContent = count + " × $" + PRICE_PER_PERSON;
+        weeklyTotalEl.textContent = "$" + weekly.toLocaleString("en-US");
+
+        const pct = ((count - Number(slider.min)) / (Number(slider.max) - Number(slider.min))) * 100;
+        slider.style.background = `linear-gradient(to right, #1B4332 0%, #1B4332 ${pct}%, #C7D6CB ${pct}%, #C7D6CB 100%)`;
+      }
+
+      if (slider) {
+        slider.addEventListener("input", updateEstimate);
+        updateEstimate();
+      }
+
+      // Subtle scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && reveals.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("in-view"));
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tidy Lunch delivers one healthy lunch to small offices in Austin and Dallas, Monday to Thursday, for $9 per person (minimum 5 people). Not open yet—join the waiting list.">
+  <title>Tidy Lunch — Waitlist for Austin &amp; Dallas Small Offices</title>
+  <style>
+    :root {
+      --bg: #FAF9F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F2F5F0;
+      --sage: #E6F2EB;
+      --sage-strong: #CBE4D5;
+      --ink: #1C2520;
+      --ink-muted: #4D5B53;
+      --border: #DCE3DC;
+      --primary: #1F6342;
+      --primary-hover: #174E33;
+      --primary-dark: #1B4D35;
+      --accent-dot: #D98A3C;
+      --error-bg: #FDF2F2;
+      --error-ink: #962627;
+      --error-border: #F2CACA;
+      --success-bg: #EBF6EF;
+      --success-ink: #185135;
+      --success-border: #BFE0CC;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 1px 2px rgba(28, 37, 32, 0.05);
+      --shadow-md: 0 12px 32px rgba(28, 37, 32, 0.07);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid #2C8A5C;
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 245, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(220, 227, 220, 0.8);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.04rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #195035;
+      background: var(--sage);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-dot);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.96rem;
+      line-height: 1.2;
+      padding: 13px 20px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(31, 99, 66, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-sm {
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 52px;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(203, 228, 213, 0.48), transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(217, 138, 60, 0.08), transparent 36%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: #195035;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 5.2vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 0 0 26px;
+      font-size: 1.08rem;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      max-width: 54ch;
+    }
+
+    /* Waitlist Form */
+    .waitlist-form {
+      max-width: 500px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .email-input {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border: 1.5px solid #C8D2C9;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .email-input::placeholder {
+      color: #5E6B63;
+    }
+
+    .email-input:hover {
+      border-color: #9FB0A4;
+    }
+
+    .email-input:focus {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 99, 66, 0.18);
+    }
+
+    .email-input[aria-invalid="true"] {
+      border-color: var(--error-ink);
+      background: var(--error-bg);
+    }
+
+    .waitlist-form .btn {
+      min-height: 50px;
+      white-space: nowrap;
+    }
+
+    .form-note {
+      margin: 10px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .form-status {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      line-height: 1.45;
+      border: 1px solid transparent;
+      overflow-wrap: anywhere;
+    }
+
+    .form-status[hidden] {
+      display: none;
+    }
+
+    .form-status.is-success {
+      background: var(--success-bg);
+      color: var(--success-ink);
+      border-color: var(--success-border);
+    }
+
+    .form-status.is-error {
+      background: var(--error-bg);
+      color: var(--error-ink);
+      border-color: var(--error-border);
+    }
+
+    .form-status.is-info {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    /* Hero Week Card */
+    .week-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .week-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .week-card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .week-card-sub {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .price-badge {
+      text-align: right;
+      background: var(--sage);
+      color: #185135;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      flex-shrink: 0;
+    }
+
+    .price-badge strong {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .price-badge span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .day-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .day-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid #EAEFE9;
+    }
+
+    .day-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.93rem;
+    }
+
+    .day-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .day-meta {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .week-card-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .section {
+      padding: 48px 0;
+    }
+
+    .section-alt {
+      background: var(--surface-soft);
+      border-top: 1px solid rgba(220, 227, 220, 0.7);
+      border-bottom: 1px solid rgba(220, 227, 220, 0.7);
+    }
+
+    .section-heading {
+      max-width: 600px;
+      margin: 0 0 26px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+    }
+
+    /* Facts Grid */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .fact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--sage);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .fact-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+
+    .fact-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    /* Estimator */
+    .estimator-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .estimator-controls h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .estimator-controls > p {
+      margin: 0 0 22px;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    .team-stepper-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .team-label {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+    }
+
+    .stepper-btn {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .stepper-btn:hover:not(:disabled) {
+      background: var(--sage);
+      color: var(--primary-dark);
+    }
+
+    .stepper-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .stepper-value {
+      min-width: 74px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.96rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .team-range {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--sage-strong);
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    .team-range::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(28, 37, 32, 0.22);
+      cursor: pointer;
+    }
+
+    .team-range::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(28, 37, 32, 0.22);
+      cursor: pointer;
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .estimator-results {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .result-box {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .result-box.is-highlight {
+      background: var(--sage);
+      border-color: var(--sage-strong);
+    }
+
+    .result-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .result-box.is-highlight .result-label {
+      color: #195035;
+    }
+
+    .result-value {
+      display: block;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .result-box.is-highlight .result-value {
+      color: #15432D;
+    }
+
+    .result-formula {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .estimator-disclaimer {
+      margin: 4px 0 0;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      max-width: 760px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "\2212";
+    }
+
+    .faq-item summary:hover {
+      background: #FAFBF9;
+    }
+
+    .faq-answer {
+      padding: 0 20px 18px;
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.97rem;
+    }
+
+    /* Bottom CTA */
+    .cta-section {
+      padding: 20px 0 60px;
+    }
+
+    .cta-card {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 32px 20px;
+      text-align: center;
+      background-image: radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.08), transparent 40%);
+    }
+
+    .cta-card :focus-visible {
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    .cta-card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3.6vw, 2.3rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+
+    .cta-card > p {
+      margin: 0 auto 26px;
+      max-width: 52ch;
+      color: #DCEBE3;
+      font-size: 1.02rem;
+    }
+
+    .cta-card .waitlist-form {
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .cta-card .email-input {
+      border-color: transparent;
+    }
+
+    .cta-card .email-input:focus {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-light {
+      background: #FFFFFF;
+      color: #15432D;
+    }
+
+    .btn-light:hover {
+      background: var(--sage);
+    }
+
+    .cta-card .form-note {
+      color: #CBE0D5;
+      text-align: center;
+    }
+
+    .cta-card .form-status {
+      text-align: left;
+    }
+
+    .cta-card .form-status.is-info {
+      background: #F4F8F5;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 34px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .footer-meta {
+      margin: 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 420px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .brand {
+        gap: 10px;
+        font-size: 1.1rem;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .btn-sm {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+      }
+
+      .week-card,
+      .fact-card,
+      .estimator-card {
+        padding: 24px;
+      }
+
+      .day-item {
+        padding: 12px 14px;
+      }
+
+      .day-name {
+        gap: 10px;
+        font-size: 0.95rem;
+      }
+
+      .day-check {
+        width: 24px;
+        height: 24px;
+      }
+
+      .day-meta {
+        font-size: 0.88rem;
+      }
+
+      .cta-card {
+        padding: 38px 24px;
+      }
+    }
+
+    @media (min-width: 540px) {
+      .form-row {
+        flex-direction: row;
+        align-items: stretch;
+      }
+
+      .form-row .email-input {
+        flex: 1 1 auto;
+      }
+
+      .estimator-results {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .estimator-disclaimer {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 28px;
+      }
+
+      .status-pill {
+        display: inline-flex;
+      }
+
+      .facts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding: 64px 0 72px;
+      }
+
+      .hero-lead {
+        font-size: 1.12rem;
+      }
+
+      .section {
+        padding: 68px 0;
+      }
+
+      .week-card,
+      .estimator-card {
+        padding: 32px;
+      }
+
+      .cta-card {
+        padding: 52px 40px;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 48px;
+      }
+
+      .facts-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .estimator-card {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Tidy Lunch home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#1F6342"/>
+          <rect x="8" y="13" width="20" height="15" rx="4" fill="#FAF9F5"/>
+          <rect x="8" y="11" width="20" height="5" rx="2.5" fill="#CBE4D5"/>
+          <path d="M18 11C18 8.2 20.1 6.5 23 6.5C23 9.3 20.9 11 18 11Z" fill="#8CD0A7"/>
+          <rect x="13" y="19" width="10" height="2.4" rx="1.2" fill="#1F6342"/>
+        </svg>
+        <span>Tidy Lunch</span>
+      </a>
+      <div class="header-actions">
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Not open yet</span>
+        <button type="button" class="btn btn-primary btn-sm" data-scroll-waitlist>Join waitlist</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Austin &amp; Dallas only &bull; Not open yet</p>
+          <h1>One healthy lunch for your small office.</h1>
+          <p class="hero-lead">
+            Delivered Monday to Thursday for <strong>$9 per person</strong>, with a <strong>5-person minimum</strong>.
+            We haven’t opened yet—join the waiting list with your email to hear when we’re ready.
+          </p>
+
+          <form id="hero-form" class="waitlist-form" data-waitlist-form novalidate>
+            <label for="hero-email" class="sr-only">Email address</label>
+            <div class="form-row">
+              <input
+                id="hero-email"
+                name="email"
+                type="email"
+                class="email-input"
+                placeholder="you@company.com"
+                autocomplete="email"
+                required
+                aria-describedby="hero-note"
+              >
+              <button type="submit" class="btn btn-primary">Join waiting list</button>
+            </div>
+            <p id="hero-note" class="form-note">
+              Austin &amp; Dallas only &bull; Preview form: no backend yet (emails aren’t sent anywhere).
+            </p>
+            <p id="hero-status" class="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+
+        <aside class="week-card" aria-label="Tidy Lunch weekly schedule summary">
+          <div class="week-card-header">
+            <div>
+              <p class="week-card-title">Your lunch week</p>
+              <p class="week-card-sub">One healthy lunch per day</p>
+            </div>
+            <div class="price-badge">
+              <strong>$9</strong>
+              <span>per person</span>
+            </div>
+          </div>
+
+          <ul class="day-list">
+            <li class="day-item">
+              <span class="day-name">
+                <span class="day-check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8.2L6.5 11.2L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                Monday
+              </span>
+              <span class="day-meta">1 healthy lunch</span>
+            </li>
+            <li class="day-item">
+              <span class="day-name">
+                <span class="day-check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8.2L6.5 11.2L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                Tuesday
+              </span>
+              <span class="day-meta">1 healthy lunch</span>
+            </li>
+            <li class="day-item">
+              <span class="day-name">
+                <span class="day-check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8.2L6.5 11.2L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                Wednesday
+              </span>
+              <span class="day-meta">1 healthy lunch</span>
+            </li>
+            <li class="day-item">
+              <span class="day-name">
+                <span class="day-check" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8.2L6.5 11.2L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                Thursday
+              </span>
+              <span class="day-meta">1 healthy lunch</span>
+            </li>
+          </ul>
+
+          <div class="week-card-footer">
+            <span>Minimum 5 people</span>
+            <span>Austin &amp; Dallas only</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Key Facts -->
+    <section class="section section-alt" aria-labelledby="facts-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="facts-heading">Simple office lunch, at a glance</h2>
+          <p>Everything confirmed about Tidy Lunch right now.</p>
+        </div>
+
+        <div class="facts-grid">
+          <article class="fact-card">
+            <div class="fact-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M3 10H21" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M8 3V6.5M16 3V6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Monday to Thursday</h3>
+            <p>One healthy lunch delivered to small offices, four days a week.</p>
+          </article>
+
+          <article class="fact-card">
+            <div class="fact-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M12 7V17M14.8 9.6C14.8 8.5 13.6 7.9 12 7.9C10.3 7.9 9.2 8.6 9.2 9.7C9.2 12.1 14.8 11.4 14.8 14.1C14.8 15.3 13.6 16.1 12 16.1C10.3 16.1 9.1 15.4 9.1 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>$9 per person</h3>
+            <p>A straightforward per-person lunch price of nine dollars.</p>
+          </article>
+
+          <article class="fact-card">
+            <div class="fact-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="9" cy="8.5" r="3" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M3.5 18.5C3.5 15.5 6 13.5 9 13.5C12 13.5 14.5 15.5 14.5 18.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                <circle cx="16.5" cy="9.5" r="2.3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M15.8 13.8C18.2 14 20.5 15.6 20.5 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>5-person minimum</h3>
+            <p>For small offices ordering for five or more people.</p>
+          </article>
+
+          <article class="fact-card">
+            <div class="fact-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21C15.5 17.4 19 14.1 19 10.2C19 6.2 15.9 3 12 3C8.1 3 5 6.2 5 10.2C5 14.1 8.5 17.4 12 21Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.9"/>
+              </svg>
+            </div>
+            <h3>Austin &amp; Dallas only</h3>
+            <p>Available for offices in Austin and Dallas only.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estimator -->
+    <section class="section" aria-labelledby="estimator-heading">
+      <div class="container">
+        <div class="estimator-card">
+          <div class="estimator-controls">
+            <h2 id="estimator-heading">Quick math for your office</h2>
+            <p>See how $9 per person adds up for a team of 5 or more.</p>
+
+            <div class="team-stepper-row">
+              <label for="team-range" class="team-label">Office size</label>
+              <div class="stepper" role="group" aria-label="Adjust number of people">
+                <button type="button" id="team-dec" class="stepper-btn" aria-label="Decrease office size">&minus;</button>
+                <span id="team-count-display" class="stepper-value" aria-live="polite">5 people</span>
+                <button type="button" id="team-inc" class="stepper-btn" aria-label="Increase office size">+</button>
+              </div>
+            </div>
+
+            <input
+              id="team-range"
+              class="team-range"
+              type="range"
+              min="5"
+              max="30"
+              step="1"
+              value="5"
+              aria-valuetext="5 people, $45 per day, $180 Monday to Thursday"
+            >
+            <div class="range-scale" aria-hidden="true">
+              <span>5 (min)</span>
+              <span>30</span>
+            </div>
+          </div>
+
+          <div class="estimator-results">
+            <div class="result-box">
+              <span class="result-label">Per lunch day</span>
+              <span id="daily-total" class="result-value">$45</span>
+              <span id="daily-formula" class="result-formula">$9 &times; 5 people</span>
+            </div>
+            <div class="result-box is-highlight">
+              <span class="result-label">Monday to Thursday</span>
+              <span id="weekly-total" class="result-value">$180</span>
+              <span id="weekly-formula" class="result-formula">$45 &times; 4 days</span>
+            </div>
+            <p class="estimator-disclaimer">
+              Calculated strictly from $9 per person, Monday to Thursday. Any other terms or charges haven’t been announced yet.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <p>Answers using only what’s confirmed right now.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Are you open yet?</summary>
+            <p class="faq-answer">Not yet. You can leave your email on the waiting list to hear when Tidy Lunch opens.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Where do you deliver?</summary>
+            <p class="faq-answer">Austin and Dallas only.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What days do you deliver?</summary>
+            <p class="faq-answer">Monday to Thursday. We deliver one healthy lunch to small offices each of those days.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How much does it cost, and what is the minimum?</summary>
+            <p class="faq-answer">It costs $9 per person, with a minimum order of 5 people.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What about menus, dietary details, delivery times, or billing?</summary>
+            <p class="faq-answer">Those details haven’t been published yet. Join the waiting list to hear updates before opening.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-card">
+          <h2 id="cta-heading">Join the waiting list</h2>
+          <p>
+            One healthy lunch for small offices in Austin and Dallas only, Monday to Thursday, for $9 per person (minimum 5 people).
+          </p>
+
+          <form id="cta-form" class="waitlist-form" data-waitlist-form novalidate>
+            <label for="cta-email" class="sr-only">Email address</label>
+            <div class="form-row">
+              <input
+                id="cta-email"
+                name="email"
+                type="email"
+                class="email-input"
+                placeholder="you@company.com"
+                autocomplete="email"
+                required
+                aria-describedby="cta-note"
+              >
+              <button type="submit" class="btn btn-light">Join waiting list</button>
+            </div>
+            <p id="cta-note" class="form-note">
+              Preview form: no backend yet (emails aren’t sent anywhere).
+            </p>
+            <p id="cta-status" class="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#1F6342"/>
+          <rect x="8" y="13" width="20" height="15" rx="4" fill="#FAF9F5"/>
+          <rect x="8" y="11" width="20" height="5" rx="2.5" fill="#CBE4D5"/>
+          <path d="M18 11C18 8.2 20.1 6.5 23 6.5C23 9.3 20.9 11 18 11Z" fill="#8CD0A7"/>
+          <rect x="13" y="19" width="10" height="2.4" rx="1.2" fill="#1F6342"/>
+        </svg>
+        Tidy Lunch
+      </span>
+      <p class="footer-meta">Austin and Dallas only &bull; Monday to Thursday &bull; Not open yet</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "tidy_lunch_waitlist_v1";
+      var EMAIL_RE = /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/;
+      var PRICE_PER_PERSON = 9;
+      var DAYS_PER_WEEK = 4;
+      var MIN_PEOPLE = 5;
+      var MAX_PEOPLE = 30;
+
+      // In-memory fallback used only when localStorage throws/is blocked.
+      var memoryEmails = [];
+
+      function isValidEmail(email) {
+        if (!email || email.length > 254) return false;
+        if (email.indexOf("..") !== -1) return false;
+        var atIndex = email.indexOf("@");
+        if (atIndex <= 0 || atIndex !== email.lastIndexOf("@")) return false;
+        var local = email.slice(0, atIndex);
+        if (local.charAt(0) === "." || local.charAt(local.length - 1) === ".") return false;
+        return EMAIL_RE.test(email);
+      }
+
+      function loadEmails() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return memoryEmails.slice();
+        }
+      }
+
+      function saveEmail(normalizedEmail) {
+        var list = loadEmails();
+        if (list.indexOf(normalizedEmail) !== -1) {
+          return { saved: false, duplicate: true, persisted: true };
+        }
+        list.push(normalizedEmail);
+        memoryEmails = list.slice();
+
+        // Backend hook: replace this localStorage write with a fetch() POST
+        // to your waitlist endpoint once a backend is ready.
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          return { saved: true, duplicate: false, persisted: true };
+        } catch (err) {
+          return { saved: true, duplicate: false, persisted: false };
+        }
+      }
+
+      function setStatus(statusEl, inputEl, noteId, type, message) {
+        var isError = type === "error";
+        statusEl.className = "form-status is-" + type;
+        statusEl.setAttribute("role", isError ? "alert" : "status");
+        statusEl.textContent = message;
+        statusEl.hidden = false;
+        inputEl.setAttribute("aria-invalid", isError ? "true" : "false");
+        inputEl.setAttribute("aria-describedby", isError ? noteId + " " + statusEl.id : noteId);
+      }
+
+      function clearError(statusEl, inputEl, noteId) {
+        inputEl.setAttribute("aria-invalid", "false");
+        inputEl.setAttribute("aria-describedby", noteId);
+        statusEl.hidden = true;
+      }
+
+      // Wire up waitlist forms
+      var forms = document.querySelectorAll("[data-waitlist-form]");
+      forms.forEach(function (form) {
+        var input = form.querySelector("input[type='email']");
+        var status = form.querySelector(".form-status");
+        var note = form.querySelector(".form-note");
+        if (!input || !status || !note) return;
+
+        var noteId = note.id;
+
+        input.addEventListener("input", function () {
+          if (input.getAttribute("aria-invalid") === "true") {
+            clearError(status, input, noteId);
+          }
+        });
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          var raw = input.value.trim();
+          if (!raw) {
+            setStatus(status, input, noteId, "error", "Please enter your email address.");
+            input.focus();
+            return;
+          }
+
+          if (!isValidEmail(raw)) {
+            setStatus(
+              status,
+              input,
+              noteId,
+              "error",
+              "Please enter a valid email address (for example, name@company.com)."
+            );
+            input.focus();
+            return;
+          }
+
+          var normalized = raw.toLowerCase();
+          var result = saveEmail(normalized);
+
+          if (result.duplicate) {
+            setStatus(
+              status,
+              input,
+              noteId,
+              "info",
+              raw + " is already saved in this browser’s preview waiting list."
+            );
+            return;
+          }
+
+          var tail = result.persisted
+            ? "Saved locally in this browser because no backend is connected yet."
+            : "Saved for this tab only because browser storage is blocked, and no backend is connected yet.";
+
+          setStatus(
+            status,
+            input,
+            noteId,
+            "success",
+            "Added " + raw + " to the preview waiting list. " + tail
+          );
+          form.reset();
+        });
+      });
+
+      // Header CTA smooth scroll & focus
+      var scrollButtons = document.querySelectorAll("[data-scroll-waitlist]");
+      var heroInput = document.getElementById("hero-email");
+      scrollButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!heroInput) return;
+          var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          heroInput.scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "center"
+          });
+          window.setTimeout(function () {
+            try {
+              heroInput.focus({ preventScroll: true });
+            } catch (err) {
+              heroInput.focus();
+            }
+          }, reduceMotion ? 0 : 320);
+        });
+      });
+
+      // Office size estimator ($9 x people, Monday to Thursday = 4 days)
+      var range = document.getElementById("team-range");
+      var decBtn = document.getElementById("team-dec");
+      var incBtn = document.getElementById("team-inc");
+      var countDisplay = document.getElementById("team-count-display");
+      var dailyTotal = document.getElementById("daily-total");
+      var dailyFormula = document.getElementById("daily-formula");
+      var weeklyTotal = document.getElementById("weekly-total");
+      var weeklyFormula = document.getElementById("weekly-formula");
+
+      var usd = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0
+      });
+
+      function updateEstimator(value) {
+        var people = Math.min(MAX_PEOPLE, Math.max(MIN_PEOPLE, parseInt(value, 10) || MIN_PEOPLE));
+        var daily = people * PRICE_PER_PERSON;
+        var weekly = daily * DAYS_PER_WEEK;
+        var dailyText = usd.format(daily);
+        var weeklyText = usd.format(weekly);
+
+        range.value = String(people);
+        range.setAttribute(
+          "aria-valuetext",
+          people + " people, " + dailyText + " per day, " + weeklyText + " Monday to Thursday"
+        );
+        countDisplay.textContent = people + " people";
+        dailyTotal.textContent = dailyText;
+        dailyFormula.textContent = usd.format(PRICE_PER_PERSON) + " \u00d7 " + people + " people";
+        weeklyTotal.textContent = weeklyText;
+        weeklyFormula.textContent = dailyText + " \u00d7 " + DAYS_PER_WEEK + " days";
+        decBtn.disabled = people <= MIN_PEOPLE;
+        incBtn.disabled = people >= MAX_PEOPLE;
+      }
+
+      if (range && decBtn && incBtn) {
+        range.addEventListener("input", function () {
+          updateEstimator(range.value);
+        });
+        decBtn.addEventListener("click", function () {
+          updateEstimator(parseInt(range.value, 10) - 1);
+        });
+        incBtn.addEventListener("click", function () {
+          updateEstimator(parseInt(range.value, 10) + 1);
+        });
+        updateEstimator(range.value);
+      }
+    })();
+  </script>
+</body>
+</html>
