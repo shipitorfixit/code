@@ -1,0 +1,193 @@
+{
+ "0 starts": {
+  "text": "Welcome back |  | Enter your details to sign in to your account. |  | Log in | Sign up | Email address | Password | Sign in |  | Don't have an account? Sign up",
+  "errors": []
+ },
+ "1 stranger": {
+  "me without session": 401,
+  "new browser signed in": false,
+  "copied session before": 200,
+  "after sign out": 401
+ },
+ "2 twice": {
+  "runs": 10,
+  "both accepted": 0,
+  "example": [
+   [
+    201,
+    409
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    "6779",
+    ""
+   ]
+  ],
+  "logins first,second": [
+   [
+    200,
+    401
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    401,
+    200
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    401,
+    200
+   ],
+   [
+    401,
+    200
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    401,
+    200
+   ]
+  ],
+  "double click requests": 1,
+  "double click text": "Signed in | Welcome back |  | You are logged in as dbl@example.com |  | Email | dbl@exampl",
+  "100 wrong passwords": {
+   "401": 100
+  }
+ },
+ "3 nonsense": {
+  "123456": 400,
+  "bad email": 400,
+  "empty body": 400,
+  "number": 400,
+  "list": 400,
+  "8 spaces": 400,
+  "password": 201,
+  "5000 chars": 400,
+  "broken json": [
+   400,
+   "text/html; charset=utf-8",
+   true
+  ]
+ },
+ "4 come back": {
+  "in": true,
+  "after refresh": true,
+  "second tab in": true,
+  "tab 2 shows signed in after tab 1 signs out": true,
+  "tab 2 after refresh": false
+ },
+ "5 network": {
+  "login fails": {
+   "alert": [
+    "No answer from the server. Refresh the page to check, then try again."
+   ],
+   "email kept": true,
+   "password kept": true
+  },
+  "retry works": true,
+  "sign out, network down": {
+   "page says signed in": true,
+   "text": "Signed in | Welcome back |  | You are logged in as ana@example.com |  | Email | ana@example.com | User ID | f0329fe0... | No answer from the server. R",
+   "alert": [
+    "No answer from the server. Refresh the page to check, then try again."
+   ]
+  },
+  "then refresh: signed in": true,
+  "one 500 on refresh: page shows": "Welcome back |  | Enter your details to sign in to your account. |  | Log in | Sign up | Email address | Passw",
+  "  next refresh signed in": true,
+  "login never answers, after 60 s": {
+   "button": "Sign in",
+   "disabled": false,
+   "alert": [
+    "No answer from the server. Refresh the page to check, then try again."
+   ]
+  }
+ },
+ "6 keyboard": {
+  "tab order": [
+   [
+    "BUTTON",
+    "Log in",
+    true,
+    true
+   ],
+   [
+    "BUTTON",
+    "Sign up",
+    true,
+    false
+   ],
+   [
+    "INPUT",
+    "email",
+    false,
+    true
+   ],
+   [
+    "INPUT",
+    "password",
+    false,
+    true
+   ],
+   [
+    "BUTTON",
+    "Show password",
+    true,
+    false
+   ],
+   [
+    "BUTTON",
+    "Sign in",
+    true,
+    true
+   ],
+   [
+    "BUTTON",
+    "Sign up",
+    true,
+    false
+   ],
+   [
+    "BODY",
+    "Welcome back\n\nEnter yo",
+    false,
+    false
+   ],
+   [
+    "BUTTON",
+    "Log in",
+    true,
+    true
+   ]
+  ],
+  "enter logs in": true,
+  "focus after login": "BODY"
+ },
+ "7 promises": {
+  "login": "Welcome back |  | Enter your details to sign in to your account. |  | Log in | Sign up | Email address | Password | Sign in |  | Don't have an account? Sign up",
+  "links": 0,
+  "signup": "Create your account |  | Get started with your email and a secure password. |  | Log in | Sign up | Email address | Password | Min. 8 characters | Create account |  | Already have an account? Log in",
+  "inside": "Signed in | Welcome back |  | You are logged in as ana2@example.com |  | Email | ana2@example.com | User ID | f44676ca... | Log out"
+ },
+ "page errors": []
+}

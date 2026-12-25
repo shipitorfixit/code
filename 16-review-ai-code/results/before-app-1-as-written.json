@@ -1,0 +1,9 @@
+{
+ "0 starts": {
+  "text": "",
+  "errors": [
+   "React is not defined"
+  ],
+  "FAIL": true
+ }
+}

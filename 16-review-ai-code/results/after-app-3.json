@@ -1,0 +1,193 @@
+{
+ "0 starts": {
+  "text": "Customer Portal | Welcome back |  | Enter your email and password to sign in. |  | Log in | Sign up | Email address | Password | Show | Sign in",
+  "errors": []
+ },
+ "1 stranger": {
+  "me without session": 401,
+  "new browser signed in": false,
+  "copied session before": 200,
+  "after sign out": 401
+ },
+ "2 twice": {
+  "runs": 10,
+  "both accepted": 0,
+  "example": [
+   [
+    201,
+    409
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    "0ae3",
+    ""
+   ]
+  ],
+  "logins first,second": [
+   [
+    200,
+    401
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    401,
+    200
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    200,
+    401
+   ],
+   [
+    200,
+    401
+   ]
+  ],
+  "double click requests": 1,
+  "double click text": "Account | You\u2019re signed in |  | Welcome back. Your session is active. |  | D | Signed in a",
+  "100 wrong passwords": {
+   "401": 100
+  }
+ },
+ "3 nonsense": {
+  "123456": 400,
+  "bad email": 400,
+  "empty body": 400,
+  "number": 400,
+  "list": 400,
+  "8 spaces": 400,
+  "password": 201,
+  "5000 chars": 400,
+  "broken json": [
+   400,
+   "text/html; charset=utf-8",
+   true
+  ]
+ },
+ "4 come back": {
+  "in": true,
+  "after refresh": true,
+  "second tab in": true,
+  "tab 2 shows signed in after tab 1 signs out": true,
+  "tab 2 after refresh": false
+ },
+ "5 network": {
+  "login fails": {
+   "alert": [
+    "Could not reach the server. Please make sure it is running."
+   ],
+   "email kept": true,
+   "password kept": true
+  },
+  "retry works": true,
+  "sign out, network down": {
+   "page says signed in": true,
+   "text": "Account | You\u2019re signed in |  | Welcome back. Your session is active. |  | A | Signed in as | ana@example.com | We could not confirm that you are sign",
+   "alert": [
+    "We could not confirm that you are signed out. Please try again."
+   ]
+  },
+  "then refresh: signed in": true,
+  "one 500 on refresh: page shows": "Customer Portal | Welcome back |  | Enter your email and password to sign in. |  | Log in | Sign up | Email ad",
+  "  next refresh signed in": true,
+  "login never answers, after 60 s": {
+   "button": "Sign in",
+   "disabled": false,
+   "alert": [
+    "Could not reach the server. Please make sure it is running."
+   ]
+  }
+ },
+ "6 keyboard": {
+  "tab order": [
+   [
+    "BUTTON",
+    "Log in",
+    true,
+    true
+   ],
+   [
+    "BUTTON",
+    "Sign up",
+    true,
+    false
+   ],
+   [
+    "INPUT",
+    "email",
+    false,
+    true
+   ],
+   [
+    "INPUT",
+    "password",
+    false,
+    true
+   ],
+   [
+    "BUTTON",
+    "Show password",
+    true,
+    false
+   ],
+   [
+    "BUTTON",
+    "Sign in",
+    true,
+    true
+   ],
+   [
+    "BODY",
+    "Customer Portal\nWelcom",
+    false,
+    false
+   ],
+   [
+    "BUTTON",
+    "Log in",
+    true,
+    true
+   ],
+   [
+    "BUTTON",
+    "Sign up",
+    true,
+    false
+   ]
+  ],
+  "enter logs in": true,
+  "focus after login": "BODY"
+ },
+ "7 promises": {
+  "login": "Customer Portal | Welcome back |  | Enter your email and password to sign in. |  | Log in | Sign up | Email address | Password | Show | Sign in",
+  "links": 0,
+  "signup": "Customer Portal | Create your account |  | Sign up with your email and a password of at least 8 characters. |  | Log in | Sign up | Email address | Password | Show | Create account",
+  "inside": "Account | You\u2019re signed in |  | Welcome back. Your session is active. |  | A | Signed in as | ana2@example.com | Sign out"
+ },
+ "page errors": []
+}
