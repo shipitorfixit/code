@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10:10 Clock</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #111827;
+    }
+
+    .clock-container {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    svg {
+      width: 280px;
+      height: 280px;
+      display: block;
+    }
+
+    .digital {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock-container">
+    <svg viewBox="0 0 200 200" aria-label="Analog clock showing 10:10">
+      <!-- Outer bezel & face -->
+      <circle cx="100" cy="100" r="94" fill="#ffffff" stroke="#111827" stroke-width="4" />
+
+      <!-- Tick marks & numbers (populated by script) -->
+      <g id="dial"></g>
+
+      <!-- Hour hand: (10 + 10/60) * 30 = 305 degrees -->
+      <line
+        x1="100" y1="112"
+        x2="100" y2="48"
+        stroke="#111827"
+        stroke-width="6"
+        stroke-linecap="round"
+        transform="rotate(305 100 100)"
+      />
+
+      <!-- Minute hand: 10 * 6 = 60 degrees -->
+      <line
+        x1="100" y1="114"
+        x2="100" y2="26"
+        stroke="#111827"
+        stroke-width="4"
+        stroke-linecap="round"
+        transform="rotate(60 100 100)"
+      />
+
+      <!-- Center pin -->
+      <circle cx="100" cy="100" r="5" fill="#ef4444" />
+    </svg>
+
+    <div class="digital">10:10</div>
+  </div>
+
+  <script>
+    const svgNS = "http://www.w3.org/2000/svg";
+    const dial = document.getElementById("dial");
+
+    // 60 minute/hour tick marks
+    for (let i = 0; i < 60; i++) {
+      const isHour = i % 5 === 0;
+      const tick = document.createElementNS(svgNS, "line");
+      tick.setAttribute("x1", "100");
+      tick.setAttribute("y1", isHour ? "22" : "17");
+      tick.setAttribute("x2", "100");
+      tick.setAttribute("y2", "13");
+      tick.setAttribute("stroke", isHour ? "#111827" : "#9ca3af");
+      tick.setAttribute("stroke-width", isHour ? "2.5" : "1.2");
+      tick.setAttribute("stroke-linecap", "round");
+      tick.setAttribute("transform", `rotate(${i * 6} 100 100)`);
+      dial.appendChild(tick);
+    }
+
+    // Numbers 1–12
+    for (let h = 1; h <= 12; h++) {
+      const angle = (h * 30 * Math.PI) / 180;
+      const x = 100 + 66 * Math.sin(angle);
+      const y = 100 - 66 * Math.cos(angle);
+
+      const text = document.createElementNS(svgNS, "text");
+      text.setAttribute("x", x.toFixed(2));
+      text.setAttribute("y", y.toFixed(2));
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("dominant-baseline", "central");
+      text.setAttribute("font-size", "13");
+      text.setAttribute("font-weight", "600");
+      text.setAttribute("fill", "#374151");
+      text.textContent = h;
+      dial.appendChild(text);
+    }
+  </script>
+</body>
+</html>

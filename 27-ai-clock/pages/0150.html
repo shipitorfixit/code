@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clock - 1:50</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: #f0f4f8;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #1e293b;
+    }
+
+    .clock {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      background: #ffffff;
+      border: 10px solid #1e293b;
+      border-radius: 50%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12), inset 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .number {
+      position: absolute;
+      inset: 14px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transform: rotate(calc(var(--n) * 30deg));
+    }
+
+    .number span {
+      display: inline-block;
+      transform: rotate(calc(var(--n) * -30deg));
+    }
+
+    .hand {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform-origin: bottom center;
+      border-radius: 999px;
+    }
+
+    /* 1:50 -> Hour hand: (1 * 30) + (50 * 0.5) = 55deg */
+    .hour-hand {
+      width: 7px;
+      height: 68px;
+      background: #1e293b;
+      transform: translateX(-50%) rotate(55deg);
+    }
+
+    /* 1:50 -> Minute hand: 50 * 6 = 300deg */
+    .minute-hand {
+      width: 5px;
+      height: 95px;
+      background: #3b82f6;
+      transform: translateX(-50%) rotate(300deg);
+    }
+
+    .center-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      background: #1e293b;
+      border: 3px solid #3b82f6;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+    }
+
+    .digital {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: #ffffff;
+      padding: 10px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="clock" aria-label="Analog clock showing 1:50">
+    <div class="number" style="--n: 1"><span>1</span></div>
+    <div class="number" style="--n: 2"><span>2</span></div>
+    <div class="number" style="--n: 3"><span>3</span></div>
+    <div class="number" style="--n: 4"><span>4</span></div>
+    <div class="number" style="--n: 5"><span>5</span></div>
+    <div class="number" style="--n: 6"><span>6</span></div>
+    <div class="number" style="--n: 7"><span>7</span></div>
+    <div class="number" style="--n: 8"><span>8</span></div>
+    <div class="number" style="--n: 9"><span>9</span></div>
+    <div class="number" style="--n: 10"><span>10</span></div>
+    <div class="number" style="--n: 11"><span>11</span></div>
+    <div class="number" style="--n: 12"><span>12</span></div>
+
+    <div class="hand hour-hand"></div>
+    <div class="hand minute-hand"></div>
+    <div class="center-dot"></div>
+  </div>
+
+  <div class="digital">1:50</div>
+
+</body>
+</html>

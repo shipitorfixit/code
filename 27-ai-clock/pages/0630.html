@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clock — 6:30</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #1f2937;
+    }
+
+    .clock-card {
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .digital-time {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <main class="clock-card">
+    <svg width="220" height="220" viewBox="0 0 200 200" role="img" aria-label="Analog clock showing 6:30">
+      <!-- Clock Face -->
+      <circle cx="100" cy="100" r="92" fill="#fafafa" stroke="#1f2937" stroke-width="4" />
+
+      <!-- Hour Markers -->
+      <g stroke="#6b7280" stroke-linecap="round">
+        <line x1="100" y1="16" x2="100" y2="26" stroke-width="3.5" stroke="#111827" transform="rotate(0 100 100)" />
+        <line x1="100" y1="16" x2="100" y2="23" stroke-width="2" transform="rotate(30 100 100)" />
+        <line x1="100" y1="16" x2="100" y2="23" stroke-width="2" transform="rotate(60 100 100)" />
+        <line x1="100" y1="16" x2="100" y2="26" stroke-width="3.5" stroke="#111827" transform="rotate(90 100 100)" />
+        <line x1="100" y1="16" x2="100" y2="23" stroke-width="2" transform="rotate(120 100 100)" />
+        <line x1="100" y1="16" x2="100" y2="23" stroke-width="2" transform="rotate(150 100 100)" />
+        <line x1="100" y1="16" x2="100" y2="26" stroke-width="3.5" stroke="#111827" transform="rotate(180 100 100)" />
+        <line x1="100" y1="16" x2="100" y2="23" stroke-width="2" transform="rotate(210 100 100)" />
+        <line x1="100" y1="16" x2="100" y2="23" stroke-width="2" transform="rotate(240 100 100)" />
+        <line x1="100" y1="16" x2="100" y2="26" stroke-width="3.5" stroke="#111827" transform="rotate(270 100 100)" />
+        <line x1="100" y1="16" x2="100" y2="23" stroke-width="2" transform="rotate(300 100 100)" />
+        <line x1="100" y1="16" x2="100" y2="23" stroke-width="2" transform="rotate(330 100 100)" />
+      </g>
+
+      <!-- Hour Hand: 6 hours (180°) + 30 minutes (15°) = 195° -->
+      <line x1="100" y1="108" x2="100" y2="52" stroke="#111827" stroke-width="6" stroke-linecap="round" transform="rotate(195 100 100)" />
+
+      <!-- Minute Hand: 30 minutes = 180° -->
+      <line x1="100" y1="112" x2="100" y2="30" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" transform="rotate(180 100 100)" />
+
+      <!-- Center Pin -->
+      <circle cx="100" cy="100" r="5" fill="#111827" />
+    </svg>
+
+    <div class="digital-time">6:30</div>
+  </main>
+</body>
+</html>

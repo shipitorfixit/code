@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clock — 8:40</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #1f2937;
+    }
+    .clock-card {
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .digital {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock-card">
+    <svg width="240" height="240" viewBox="0 0 200 200" aria-label="Analog clock showing 8:40">
+      <!-- Clock face -->
+      <circle cx="100" cy="100" r="94" fill="#ffffff" stroke="#1f2937" stroke-width="4" />
+
+      <!-- Tick marks & numbers -->
+      <g id="dial"></g>
+
+      <!-- Hour hand: (8 + 40/60) * 30 = 260 degrees -->
+      <line x1="100" y1="106" x2="100" y2="52"
+            stroke="#1f2937" stroke-width="6" stroke-linecap="round"
+            transform="rotate(260 100 100)" />
+
+      <!-- Minute hand: 40 * 6 = 240 degrees -->
+      <line x1="100" y1="110" x2="100" y2="30"
+            stroke="#374151" stroke-width="4" stroke-linecap="round"
+            transform="rotate(240 100 100)" />
+
+      <!-- Center pin -->
+      <circle cx="100" cy="100" r="5" fill="#ef4444" />
+    </svg>
+
+    <div class="digital">8:40</div>
+  </div>
+
+  <script>
+    const dial = document.getElementById("dial");
+    const svgNS = "http://www.w3.org/2000/svg";
+
+    for (let i = 0; i < 60; i++) {
+      const isHour = i % 5 === 0;
+      const tick = document.createElementNS(svgNS, "line");
+      tick.setAttribute("x1", "100");
+      tick.setAttribute("y1", isHour ? "12" : "14");
+      tick.setAttribute("x2", "100");
+      tick.setAttribute("y2", isHour ? "22" : "18");
+      tick.setAttribute("stroke", isHour ? "#1f2937" : "#9ca3af");
+      tick.setAttribute("stroke-width", isHour ? "2.5" : "1.2");
+      tick.setAttribute("transform", `rotate(${i * 6} 100 100)`);
+      dial.appendChild(tick);
+    }
+
+    for (let h = 1; h <= 12; h++) {
+      const angle = (h * 30 - 90) * (Math.PI / 180);
+      const radius = 70;
+      const x = 100 + radius * Math.cos(angle);
+      const y = 100 + radius * Math.sin(angle);
+
+      const text = document.createElementNS(svgNS, "text");
+      text.setAttribute("x", x);
+      text.setAttribute("y", y);
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("dominant-baseline", "central");
+      text.setAttribute("font-size", "14");
+      text.setAttribute("font-weight", "600");
+      text.setAttribute("fill", "#1f2937");
+      text.textContent = h;
+      dial.appendChild(text);
+    }
+  </script>
+</body>
+</html>
