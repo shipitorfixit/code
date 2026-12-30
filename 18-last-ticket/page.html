@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tickets</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:18px Inter,system-ui,sans-serif;background:#f6f4ef;color:#1b2440}
+main{padding:26px 22px}.art{height:210px;border-radius:20px;background:linear-gradient(135deg,#2b3a7a,#e98a4b);display:flex;align-items:flex-end;padding:18px;color:#fff;font-weight:800;font-size:30px;line-height:1.1}
+p{margin:14px 0}.left{display:inline-block;background:#ffe3cf;color:#8a3b0c;border-radius:99px;padding:8px 16px;font-weight:700}
+button{width:100%;border:0;border-radius:16px;padding:20px;font:700 22px Inter,system-ui;background:#1b2440;color:#fff}button:disabled{background:#8d93a5}
+#msg{margin-top:20px;border-radius:16px;padding:20px;font-weight:800;font-size:24px;text-align:center;display:none}
+#msg.ok{display:block;background:#d5f3df;color:#0c5a2c}#msg.no{display:block;background:#e6e7ec;color:#444b60}
+</style><main><div class="art">The Paper Lanterns</div><p>Friday, 8:00 PM</p><p><span class="left" id="left">...</span></p><button id="buy">Buy ticket</button><div id="msg" role="status"></div></main>
+<script>
+const buyer = new URLSearchParams(location.search).get('buyer') || 'Guest';
+const $ = (id) => document.getElementById(id);
+fetch('/api/show').then((r) => r.json()).then((s) => { $('left').textContent = s.tickets_left + (s.tickets_left === 1 ? ' ticket left' : ' tickets left'); });
+$('buy').onclick = async () => {
+  $('buy').disabled = true; $('buy').textContent = 'Paying...';
+  const a = await (await fetch('/api/buy?buyer=' + encodeURIComponent(buyer), { method: 'POST' })).json();
+  $('msg').className = a.ok ? 'ok' : 'no'; $('msg').textContent = a.message; $('buy').textContent = a.ok ? 'Done' : 'Buy ticket';
+};
+</script></html>

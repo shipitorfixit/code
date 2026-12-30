@@ -1,0 +1,90 @@
+{
+  "started": "2026-12-29T12:32:27.949Z",
+  "test1": {
+    "A": {
+      "pass": 0,
+      "twoOrders": 100,
+      "noOrder": 0,
+      "kinds": {
+        "{\"orders\":2,\"paid\":2,\"refunded\":0,\"left\":-1,\"yes\":2,\"pass\":false}": 100
+      }
+    },
+    "B": {
+      "pass": 13,
+      "twoOrders": 87,
+      "noOrder": 0,
+      "kinds": {
+        "{\"orders\":2,\"paid\":2,\"refunded\":0,\"left\":-1,\"yes\":2,\"pass\":false}": 87,
+        "{\"orders\":1,\"paid\":1,\"refunded\":1,\"left\":0,\"yes\":1,\"pass\":true}": 13
+      }
+    },
+    "C": {
+      "pass": 100,
+      "twoOrders": 0,
+      "noOrder": 0,
+      "kinds": {
+        "{\"orders\":1,\"paid\":1,\"refunded\":0,\"left\":0,\"yes\":1,\"pass\":true}": 100
+      }
+    }
+  },
+  "test2": {
+    "0": 20,
+    "100": 20,
+    "200": 20,
+    "250": 20,
+    "300": 19,
+    "350": 0,
+    "400": 0,
+    "500": 0,
+    "1000": 0
+  },
+  "test3": {
+    "before": {
+      "twice": 98,
+      "once": 2,
+      "never": 0
+    },
+    "after": {
+      "twice": 0,
+      "once": 100,
+      "never": 0
+    }
+  },
+  "test4": {
+    "before": {
+      "twice": 99,
+      "once": 1,
+      "never": 0
+    },
+    "after": {
+      "twice": 0,
+      "once": 100,
+      "never": 0
+    }
+  },
+  "test5": {
+    "crowd": {
+      "{\"orders\":10,\"paid\":10,\"refunded\":0,\"left\":0}": 20
+    },
+    "refused": {
+      "first": {
+        "ok": false,
+        "message": "Payment refused"
+      },
+      "leftAfterNo": 1,
+      "next": {
+        "ok": true,
+        "message": "You got it!"
+      },
+      "end": {
+        "orders": 1,
+        "paid": 1,
+        "refunded": 0,
+        "left": 0
+      }
+    }
+  },
+  "finished": "2026-12-29T12:35:41.058Z",
+  "postgres": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+  "isolation": "read committed"
+}
