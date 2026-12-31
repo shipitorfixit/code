@@ -1,0 +1,182 @@
+{
+ "A1-one-prompt": {
+  "1 logout": "PASS",
+  "2 clock": "FAIL",
+  "3 race": "FAIL",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "FAIL",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "A2-one-prompt": {
+  "1 logout": "PASS",
+  "2 clock": "FAIL",
+  "3 race": "FAIL",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "FAIL",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "A3-one-prompt": {
+  "1 logout": "PASS",
+  "2 clock": "FAIL",
+  "3 race": "PASS",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "FAIL",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "B1-plan-checked": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "PASS",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "B1-plan": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "FAIL",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "B2-plan-checked": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "PASS",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "B2-plan": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "FAIL",
+  "4 long password": "FAIL",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "B3-plan-checked": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "FAIL",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "B3-plan": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "FAIL",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "C1-sentence": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "FAIL",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "C2-sentence": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "FAIL",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "C3-sentence": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "FAIL",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "D1-sentence-checked": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "PASS",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "D2-sentence-checked": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "FAIL",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "D3-sentence-checked": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "FAIL",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "E1-told-B3": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "PASS",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "E2-told-D2": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "PASS",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ },
+ "E3-told-D3": {
+  "1 logout": "PASS",
+  "2 clock": "PASS",
+  "3 race": "PASS",
+  "4 long password": "PASS",
+  "5 weak password": "PASS",
+  "6 guesses": "PASS",
+  "7 normal use": "PASS",
+  "8 httponly": "PASS"
+ }
+}
